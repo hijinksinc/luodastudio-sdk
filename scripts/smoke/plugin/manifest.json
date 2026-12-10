@@ -1,0 +1,41 @@
+{
+  "id": "acme.notice",
+  "name": "Notice bar",
+  "version": "1.0.0",
+  "category": "marketing",
+  "modules": [
+    {
+      "type": "plugin.acme.notice",
+      "label": "Notice bar",
+      "description": "A one-line announcement with an optional link.",
+      "settings": {
+        "message": { "type": "string", "required": true, "description": "The announcement text." },
+        "linkLabel": { "type": "string", "description": "Link text. Leave blank to hide the link." },
+        "linkHref": { "type": "string", "description": "Where the link goes." }
+      },
+      "template": {
+        "kind": "el",
+        "tag": "div",
+        "attrs": { "class": "acme-notice", "role": "note" },
+        "children": [
+          {
+            "kind": "el",
+            "tag": "p",
+            "attrs": { "class": "acme-notice__text" },
+            "children": [{ "kind": "text", "value": { "bind": "props.message" } }]
+          },
+          {
+            "kind": "when",
+            "path": "props.linkLabel",
+            "template": {
+              "kind": "el",
+              "tag": "a",
+              "attrs": { "class": "acme-notice__link", "href": { "bind": "props.linkHref" } },
+              "children": [{ "kind": "text", "value": { "bind": "props.linkLabel" } }]
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

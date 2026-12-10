@@ -1,0 +1,60 @@
+{
+  "name": "@luodastudio/sdk",
+  "version": "0.1.0",
+  "description": "TypeScript client for the luodastudio API.",
+  "license": "MIT",
+  "homepage": "https://developer.luodastudio.com/api/sdk",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/hijinksinc/luodastudio-sdk.git"
+  },
+  "bugs": {
+    "url": "https://github.com/hijinksinc/luodastudio-sdk/issues"
+  },
+  "keywords": [
+    "luodastudio",
+    "api",
+    "sdk",
+    "client",
+    "webhooks"
+  ],
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "bin": {
+    "luoda": "./dist/cli.js"
+  },
+  "sideEffects": false,
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "engines": {
+    "node": ">=22.2"
+  },
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  },
+  "scripts": {
+    "build": "rm -rf dist build && tsc -p tsconfig.build.json --emitDeclarationOnly --declarationMap false --outDir build/types && tsc -p tsconfig.build.json --removeComments --declaration false --declarationMap false --sourceMap false && rollup -c rollup.dts.config.mjs --silent && rm -rf build && node scripts/build-cli.mjs && node scripts/check-dist.mjs",
+    "test": "vitest run",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "smoke": "node scripts/smoke/cli.mjs",
+    "smoke:runtimes": "bash scripts/smoke/runtimes.sh"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.1",
+    "esbuild": "0.28.1",
+    "rollup": "^4.62.2",
+    "rollup-plugin-dts": "^6.5.1",
+    "typescript": "^5.7.2",
+    "vitest": "^4.1.12",
+    "zod": "^4.6.7"
+  }
+}

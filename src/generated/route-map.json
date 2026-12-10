@@ -1,0 +1,3233 @@
+{
+  "apiVersion": "a266f59fc358",
+  "routes": [
+    {
+      "key": "AccountController_getNotificationPreferences",
+      "method": "GET",
+      "path": "/account/notifications",
+      "sdk": "account.getNotificationPreferences",
+      "response": "api-client"
+    },
+    {
+      "key": "AccountController_listCollaborators",
+      "method": "GET",
+      "path": "/sites/{siteId}/collaborators",
+      "sdk": "account.listCollaborators",
+      "response": "api-client"
+    },
+    {
+      "key": "AccountController_listTokens",
+      "method": "GET",
+      "path": "/account/tokens",
+      "sdk": "account.listApiTokens",
+      "response": "api-client"
+    },
+    {
+      "key": "AccountController_me",
+      "method": "GET",
+      "path": "/account/me",
+      "sdk": "account.getMe",
+      "response": "api-client"
+    },
+    {
+      "key": "AnalyticsController_exportCsv",
+      "method": "GET",
+      "path": "/sites/{siteId}/analytics/export.csv",
+      "sdk": "analytics.exportCsv",
+      "response": "csv"
+    },
+    {
+      "key": "AnalyticsController_funnel",
+      "method": "GET",
+      "path": "/sites/{siteId}/analytics/funnel",
+      "sdk": "analytics.getStoreFunnel",
+      "response": "api-client"
+    },
+    {
+      "key": "AnalyticsController_growth",
+      "method": "GET",
+      "path": "/sites/{siteId}/analytics/growth",
+      "sdk": "analytics.getGrowth",
+      "response": "api-client"
+    },
+    {
+      "key": "AnalyticsController_query",
+      "method": "GET",
+      "path": "/sites/{siteId}/analytics",
+      "sdk": "analytics.getAnalytics",
+      "response": "api-client"
+    },
+    {
+      "key": "AnalyticsController_realtime",
+      "method": "GET",
+      "path": "/sites/{siteId}/analytics/realtime",
+      "sdk": "analytics.getRealtimeAnalytics",
+      "response": "api-client"
+    },
+    {
+      "key": "AppsController_install",
+      "method": "POST",
+      "path": "/sites/{siteId}/apps/{appId}/install",
+      "sdk": "apps.installApp",
+      "response": "api-client"
+    },
+    {
+      "key": "AppsController_listForSite",
+      "method": "GET",
+      "path": "/sites/{siteId}/apps",
+      "sdk": "apps.listSiteApps",
+      "response": "api-client"
+    },
+    {
+      "key": "AppsController_uninstall",
+      "method": "POST",
+      "path": "/sites/{siteId}/apps/{appId}/uninstall",
+      "sdk": "apps.uninstallApp",
+      "response": "api-client"
+    },
+    {
+      "key": "AutomationController_create",
+      "method": "POST",
+      "path": "/sites/{siteId}/automations",
+      "sdk": "automation.createAutomation",
+      "response": "api-client"
+    },
+    {
+      "key": "AutomationController_enroll",
+      "method": "POST",
+      "path": "/sites/{siteId}/automations/{id}/enroll",
+      "sdk": "automation.enroll",
+      "response": "api-client"
+    },
+    {
+      "key": "AutomationController_list",
+      "method": "GET",
+      "path": "/sites/{siteId}/automations",
+      "sdk": "automation.listAutomations",
+      "response": "api-client"
+    },
+    {
+      "key": "AutomationController_remove",
+      "method": "DELETE",
+      "path": "/sites/{siteId}/automations/{id}",
+      "sdk": "automation.deleteAutomation",
+      "response": "api-client"
+    },
+    {
+      "key": "AutomationController_stats",
+      "method": "GET",
+      "path": "/sites/{siteId}/automations/{id}/stats",
+      "sdk": "automation.getStats",
+      "response": "api-client"
+    },
+    {
+      "key": "AutomationController_update",
+      "method": "PATCH",
+      "path": "/sites/{siteId}/automations/{id}",
+      "sdk": "automation.updateAutomation",
+      "response": "api-client"
+    },
+    {
+      "key": "BillingController_credit",
+      "method": "GET",
+      "path": "/billing/credit",
+      "sdk": "billing.getAccountCredit",
+      "response": "api-client"
+    },
+    {
+      "key": "BillingController_newsletterPack",
+      "method": "GET",
+      "path": "/billing/newsletter-pack",
+      "sdk": "billing.getNewsletterPack",
+      "response": "api-client"
+    },
+    {
+      "key": "BillingController_payments",
+      "method": "GET",
+      "path": "/billing/payments",
+      "sdk": "billing.getPayments",
+      "response": "api-client"
+    },
+    {
+      "key": "BillingController_subscription",
+      "method": "GET",
+      "path": "/billing/subscription/{siteId}",
+      "sdk": "billing.getSubscription",
+      "response": "api-client"
+    },
+    {
+      "key": "BlogController_bulk",
+      "method": "POST",
+      "path": "/sites/{siteId}/posts/bulk",
+      "sdk": "blog.bulkUpdatePosts",
+      "response": "api-client"
+    },
+    {
+      "key": "BlogController_create",
+      "method": "POST",
+      "path": "/sites/{siteId}/posts",
+      "sdk": "blog.createPost",
+      "response": "api-client"
+    },
+    {
+      "key": "BlogController_createAuthor",
+      "method": "POST",
+      "path": "/sites/{siteId}/authors",
+      "sdk": "blog.createAuthor",
+      "response": "api-client"
+    },
+    {
+      "key": "BlogController_createPoll",
+      "method": "POST",
+      "path": "/sites/{siteId}/posts/{postId}/polls",
+      "sdk": "blog.createPoll",
+      "response": "api-client"
+    },
+    {
+      "key": "BlogController_createSection",
+      "method": "POST",
+      "path": "/sites/{siteId}/sections",
+      "sdk": "blog.createSection",
+      "response": "api-client"
+    },
+    {
+      "key": "BlogController_deleteAuthor",
+      "method": "DELETE",
+      "path": "/sites/{siteId}/authors/{id}",
+      "sdk": "blog.deleteAuthor",
+      "response": "api-client"
+    },
+    {
+      "key": "BlogController_deleteComment",
+      "method": "DELETE",
+      "path": "/sites/{siteId}/comments/{commentId}",
+      "sdk": "blog.deleteComment",
+      "response": "api-client"
+    },
+    {
+      "key": "BlogController_deletePoll",
+      "method": "DELETE",
+      "path": "/sites/{siteId}/polls/{pollId}",
+      "sdk": "blog.deletePoll",
+      "response": "api-client"
+    },
+    {
+      "key": "BlogController_deleteSection",
+      "method": "DELETE",
+      "path": "/sites/{siteId}/sections/{id}",
+      "sdk": "blog.deleteSection",
+      "response": "api-client"
+    },
+    {
+      "key": "BlogController_dismissCommentReports",
+      "method": "POST",
+      "path": "/sites/{siteId}/comments/{commentId}/dismiss-reports",
+      "sdk": "blog.dismissCommentReports",
+      "response": "api-client"
+    },
+    {
+      "key": "BlogController_getPostAccess",
+      "method": "GET",
+      "path": "/sites/{siteId}/posts/{postId}/access",
+      "sdk": "blog.getPostAccess",
+      "response": "api-client"
+    },
+    {
+      "key": "BlogController_getPostCoAuthors",
+      "method": "GET",
+      "path": "/sites/{siteId}/posts/{postId}/authors",
+      "sdk": "blog.listPostCoAuthors",
+      "response": "api-client"
+    },
+    {
+      "key": "BlogController_getRevision",
+      "method": "GET",
+      "path": "/sites/{siteId}/posts/{postId}/revisions/{revisionId}",
+      "sdk": "blog.getPostRevision",
+      "response": "api-client"
+    },
+    {
+      "key": "BlogController_list",
+      "method": "GET",
+      "path": "/sites/{siteId}/posts",
+      "sdk": "blog.iteratePosts",
+      "response": "paginate"
+    },
+    {
+      "key": "BlogController_list",
+      "method": "GET",
+      "path": "/sites/{siteId}/posts",
+      "sdk": "blog.listPosts",
+      "response": "api-client"
+    },
+    {
+      "key": "BlogController_listAuthors",
+      "method": "GET",
+      "path": "/sites/{siteId}/authors",
+      "sdk": "blog.listAuthors",
+      "response": "api-client"
+    },
+    {
+      "key": "BlogController_listCommentsForModeration",
+      "method": "GET",
+      "path": "/sites/{siteId}/posts/{postId}/comments/moderation",
+      "sdk": "blog.listPostModerationQueue",
+      "response": "override",
+      "untyped": true
+    },
+    {
+      "key": "BlogController_listPostPolls",
+      "method": "GET",
+      "path": "/sites/{siteId}/posts/{postId}/polls",
+      "sdk": "blog.listPostPolls",
+      "response": "api-client"
+    },
+    {
+      "key": "BlogController_listRevisions",
+      "method": "GET",
+      "path": "/sites/{siteId}/posts/{postId}/revisions",
+      "sdk": "blog.iterateRevisions",
+      "response": "paginate"
+    },
+    {
+      "key": "BlogController_listRevisions",
+      "method": "GET",
+      "path": "/sites/{siteId}/posts/{postId}/revisions",
+      "sdk": "blog.listPostRevisions",
+      "response": "api-client"
+    },
+    {
+      "key": "BlogController_listSections",
+      "method": "GET",
+      "path": "/sites/{siteId}/sections",
+      "sdk": "blog.listSections",
+      "response": "api-client"
+    },
+    {
+      "key": "BlogController_liveStatus",
+      "method": "GET",
+      "path": "/sites/{siteId}/live-status",
+      "sdk": "blog.getLiveStatus",
+      "response": "api-client"
+    },
+    {
+      "key": "BlogController_manageComments",
+      "method": "GET",
+      "path": "/sites/{siteId}/comments/manage",
+      "sdk": "blog.iterateComments",
+      "response": "paginate"
+    },
+    {
+      "key": "BlogController_manageComments",
+      "method": "GET",
+      "path": "/sites/{siteId}/comments/manage",
+      "sdk": "blog.listComments",
+      "response": "api-client"
+    },
+    {
+      "key": "BlogController_moderateComment",
+      "method": "POST",
+      "path": "/sites/{siteId}/comments/{commentId}/moderate",
+      "sdk": "blog.moderateComment",
+      "response": "api-client"
+    },
+    {
+      "key": "BlogController_remove",
+      "method": "DELETE",
+      "path": "/sites/{siteId}/posts/{postId}",
+      "sdk": "blog.deletePost",
+      "response": "api-client"
+    },
+    {
+      "key": "BlogController_restoreRevision",
+      "method": "POST",
+      "path": "/sites/{siteId}/posts/{postId}/revisions/{revisionId}/restore",
+      "sdk": "blog.restorePostRevision",
+      "response": "api-client"
+    },
+    {
+      "key": "BlogController_setPostAccess",
+      "method": "PUT",
+      "path": "/sites/{siteId}/posts/{postId}/access",
+      "sdk": "blog.setPostAccess",
+      "response": "api-client"
+    },
+    {
+      "key": "BlogController_siteModerationQueue",
+      "method": "GET",
+      "path": "/sites/{siteId}/comments/moderation",
+      "sdk": "blog.listModerationQueue",
+      "response": "api-client"
+    },
+    {
+      "key": "BlogController_update",
+      "method": "PUT",
+      "path": "/sites/{siteId}/posts/{postId}",
+      "sdk": "blog.updatePost",
+      "response": "api-client"
+    },
+    {
+      "key": "BlogController_updateAuthor",
+      "method": "PUT",
+      "path": "/sites/{siteId}/authors/{id}",
+      "sdk": "blog.updateAuthor",
+      "response": "api-client"
+    },
+    {
+      "key": "BlogController_updatePoll",
+      "method": "PUT",
+      "path": "/sites/{siteId}/polls/{pollId}",
+      "sdk": "blog.updatePoll",
+      "response": "api-client"
+    },
+    {
+      "key": "BlogController_updateSection",
+      "method": "PUT",
+      "path": "/sites/{siteId}/sections/{id}",
+      "sdk": "blog.updateSection",
+      "response": "api-client"
+    },
+    {
+      "key": "BookingPackagesController_list",
+      "method": "GET",
+      "path": "/sites/{siteId}/bookings/packages",
+      "sdk": "bookings.iteratePackages",
+      "response": "paginate"
+    },
+    {
+      "key": "BookingPackagesController_list",
+      "method": "GET",
+      "path": "/sites/{siteId}/bookings/packages",
+      "sdk": "bookings.listPackages",
+      "response": "api-client"
+    },
+    {
+      "key": "BookingsController_classAttendees",
+      "method": "GET",
+      "path": "/sites/{siteId}/bookings/{bookingId}/attendees",
+      "sdk": "bookings.getClassAttendees",
+      "response": "api-client"
+    },
+    {
+      "key": "BookingsController_classAttendeesCsv",
+      "method": "GET",
+      "path": "/sites/{siteId}/bookings/{bookingId}/attendees.csv",
+      "sdk": "bookings.exportClassAttendees",
+      "response": "csv"
+    },
+    {
+      "key": "BookingsController_createService",
+      "method": "POST",
+      "path": "/sites/{siteId}/bookings/services",
+      "sdk": "bookings.createService",
+      "response": "api-client"
+    },
+    {
+      "key": "BookingsController_createStaff",
+      "method": "POST",
+      "path": "/sites/{siteId}/bookings/staff",
+      "sdk": "bookings.createStaff",
+      "response": "api-client"
+    },
+    {
+      "key": "BookingsController_createTimeOff",
+      "method": "POST",
+      "path": "/sites/{siteId}/bookings/staff/{staffId}/time-off",
+      "sdk": "bookings.createTimeOff",
+      "response": "api-client"
+    },
+    {
+      "key": "BookingsController_deleteService",
+      "method": "DELETE",
+      "path": "/sites/{siteId}/bookings/services/{serviceId}",
+      "sdk": "bookings.deleteService",
+      "response": "api-client"
+    },
+    {
+      "key": "BookingsController_deleteStaff",
+      "method": "DELETE",
+      "path": "/sites/{siteId}/bookings/staff/{staffId}",
+      "sdk": "bookings.deleteStaff",
+      "response": "api-client"
+    },
+    {
+      "key": "BookingsController_deleteTimeOff",
+      "method": "DELETE",
+      "path": "/sites/{siteId}/bookings/time-off/{timeOffId}",
+      "sdk": "bookings.deleteTimeOff",
+      "response": "api-client"
+    },
+    {
+      "key": "BookingsController_getSettings",
+      "method": "GET",
+      "path": "/sites/{siteId}/bookings/settings",
+      "sdk": "bookings.getSettings",
+      "response": "api-client"
+    },
+    {
+      "key": "BookingsController_listBookings",
+      "method": "GET",
+      "path": "/sites/{siteId}/bookings",
+      "sdk": "bookings.iterateBookings",
+      "response": "paginate"
+    },
+    {
+      "key": "BookingsController_listBookings",
+      "method": "GET",
+      "path": "/sites/{siteId}/bookings",
+      "sdk": "bookings.listBookings",
+      "response": "api-client"
+    },
+    {
+      "key": "BookingsController_listServices",
+      "method": "GET",
+      "path": "/sites/{siteId}/bookings/services",
+      "sdk": "bookings.listServices",
+      "response": "api-client"
+    },
+    {
+      "key": "BookingsController_listStaff",
+      "method": "GET",
+      "path": "/sites/{siteId}/bookings/staff",
+      "sdk": "bookings.listStaff",
+      "response": "api-client"
+    },
+    {
+      "key": "BookingsController_listTimeOff",
+      "method": "GET",
+      "path": "/sites/{siteId}/bookings/staff/{staffId}/time-off",
+      "sdk": "bookings.listTimeOff",
+      "response": "api-client"
+    },
+    {
+      "key": "BookingsController_paymentsReadiness",
+      "method": "GET",
+      "path": "/sites/{siteId}/bookings/payments",
+      "sdk": "bookings.getPayments",
+      "response": "api-client"
+    },
+    {
+      "key": "BookingsController_previewAvailability",
+      "method": "GET",
+      "path": "/sites/{siteId}/bookings/availability-preview",
+      "sdk": "bookings.previewAvailability",
+      "response": "api-client"
+    },
+    {
+      "key": "BookingsController_rescheduleTimes",
+      "method": "GET",
+      "path": "/sites/{siteId}/bookings/{bookingId}/open-times",
+      "sdk": "bookings.listRescheduleTimes",
+      "response": "api-client"
+    },
+    {
+      "key": "BookingsController_setAttendance",
+      "method": "POST",
+      "path": "/sites/{siteId}/bookings/{bookingId}/status",
+      "sdk": "bookings.setAttendance",
+      "response": "api-client"
+    },
+    {
+      "key": "BookingsController_updateService",
+      "method": "PATCH",
+      "path": "/sites/{siteId}/bookings/services/{serviceId}",
+      "sdk": "bookings.updateService",
+      "response": "api-client"
+    },
+    {
+      "key": "BookingsController_updateSettings",
+      "method": "PUT",
+      "path": "/sites/{siteId}/bookings/settings",
+      "sdk": "bookings.updateSettings",
+      "response": "api-client"
+    },
+    {
+      "key": "BookingsController_updateStaff",
+      "method": "PATCH",
+      "path": "/sites/{siteId}/bookings/staff/{staffId}",
+      "sdk": "bookings.updateStaff",
+      "response": "api-client"
+    },
+    {
+      "key": "BookingWaitlistController_offer",
+      "method": "POST",
+      "path": "/sites/{siteId}/bookings/waitlist-entries/{entryId}/offer",
+      "sdk": "bookings.offerWaitlistSpot",
+      "response": "api-client"
+    },
+    {
+      "key": "BookingWaitlistController_remove",
+      "method": "DELETE",
+      "path": "/sites/{siteId}/bookings/waitlist-entries/{entryId}",
+      "sdk": "bookings.removeWaitlistEntry",
+      "response": "api-client"
+    },
+    {
+      "key": "CmsController_createCollection",
+      "method": "POST",
+      "path": "/sites/{siteId}/cms/collections",
+      "sdk": "cms.createCollection",
+      "response": "api-client"
+    },
+    {
+      "key": "CmsController_createItem",
+      "method": "POST",
+      "path": "/sites/{siteId}/cms/collections/{collectionId}/items",
+      "sdk": "cms.createItem",
+      "response": "api-client"
+    },
+    {
+      "key": "CmsController_deleteCollection",
+      "method": "DELETE",
+      "path": "/sites/{siteId}/cms/collections/{collectionId}",
+      "sdk": "cms.deleteCollection",
+      "response": "api-client"
+    },
+    {
+      "key": "CmsController_deleteItem",
+      "method": "DELETE",
+      "path": "/sites/{siteId}/cms/collections/{collectionId}/items/{itemId}",
+      "sdk": "cms.deleteItem",
+      "response": "api-client"
+    },
+    {
+      "key": "CmsController_getCollection",
+      "method": "GET",
+      "path": "/sites/{siteId}/cms/collections/{collectionId}",
+      "sdk": "cms.getCollection",
+      "response": "api-client"
+    },
+    {
+      "key": "CmsController_getItem",
+      "method": "GET",
+      "path": "/sites/{siteId}/cms/collections/{collectionId}/items/{itemId}",
+      "sdk": "cms.getItem",
+      "response": "api-client"
+    },
+    {
+      "key": "CmsController_listCollections",
+      "method": "GET",
+      "path": "/sites/{siteId}/cms/collections",
+      "sdk": "cms.listCollections",
+      "response": "api-client"
+    },
+    {
+      "key": "CmsController_listItems",
+      "method": "GET",
+      "path": "/sites/{siteId}/cms/collections/{collectionId}/items",
+      "sdk": "cms.iterateItems",
+      "response": "paginate"
+    },
+    {
+      "key": "CmsController_listItems",
+      "method": "GET",
+      "path": "/sites/{siteId}/cms/collections/{collectionId}/items",
+      "sdk": "cms.listItems",
+      "response": "api-client"
+    },
+    {
+      "key": "CmsController_preview",
+      "method": "GET",
+      "path": "/sites/{siteId}/cms/preview",
+      "sdk": "cms.getPreview",
+      "response": "api-client"
+    },
+    {
+      "key": "CmsController_updateCollection",
+      "method": "PUT",
+      "path": "/sites/{siteId}/cms/collections/{collectionId}",
+      "sdk": "cms.updateCollection",
+      "response": "api-client"
+    },
+    {
+      "key": "CmsController_updateItem",
+      "method": "PUT",
+      "path": "/sites/{siteId}/cms/collections/{collectionId}/items/{itemId}",
+      "sdk": "cms.updateItem",
+      "response": "api-client"
+    },
+    {
+      "key": "CommerceController_addOrderNote",
+      "method": "POST",
+      "path": "/sites/{siteId}/orders/{orderId}/notes",
+      "sdk": "commerce.addOrderNote",
+      "response": "api-client"
+    },
+    {
+      "key": "CommerceController_createCollection",
+      "method": "POST",
+      "path": "/sites/{siteId}/collections",
+      "sdk": "commerce.createCollection",
+      "response": "api-client"
+    },
+    {
+      "key": "CommerceController_createCoupon",
+      "method": "POST",
+      "path": "/sites/{siteId}/coupons",
+      "sdk": "commerce.createCoupon",
+      "response": "api-client"
+    },
+    {
+      "key": "CommerceController_createPriceTier",
+      "method": "POST",
+      "path": "/sites/{siteId}/price-tiers",
+      "sdk": "commerce.createPriceTier",
+      "response": "api-client"
+    },
+    {
+      "key": "CommerceController_createProduct",
+      "method": "POST",
+      "path": "/sites/{siteId}/products",
+      "sdk": "commerce.createProduct",
+      "response": "api-client"
+    },
+    {
+      "key": "CommerceController_createProductWithDownload",
+      "method": "POST",
+      "path": "/sites/{siteId}/products/with-download",
+      "sdk": "commerce.createProductWithDownload",
+      "response": "api-client"
+    },
+    {
+      "key": "CommerceController_createShipment",
+      "method": "POST",
+      "path": "/sites/{siteId}/orders/{orderId}/shipments",
+      "sdk": "commerce.createShipment",
+      "response": "api-client"
+    },
+    {
+      "key": "CommerceController_customerCredit",
+      "method": "GET",
+      "path": "/sites/{siteId}/customers/{customerId}/credit",
+      "sdk": "commerce.getCustomerCredit",
+      "response": "api-client"
+    },
+    {
+      "key": "CommerceController_decideReturn",
+      "method": "POST",
+      "path": "/sites/{siteId}/returns/{returnId}/decision",
+      "sdk": "commerce.decideReturn",
+      "response": "api-client"
+    },
+    {
+      "key": "CommerceController_deleteCoupon",
+      "method": "DELETE",
+      "path": "/sites/{siteId}/coupons/{couponId}",
+      "sdk": "commerce.deleteCoupon",
+      "response": "api-client"
+    },
+    {
+      "key": "CommerceController_deletePriceTier",
+      "method": "DELETE",
+      "path": "/sites/{siteId}/price-tiers/{tierId}",
+      "sdk": "commerce.deletePriceTier",
+      "response": "api-client"
+    },
+    {
+      "key": "CommerceController_deleteProduct",
+      "method": "DELETE",
+      "path": "/sites/{siteId}/products/{productId}",
+      "sdk": "commerce.deleteProduct",
+      "response": "api-client"
+    },
+    {
+      "key": "CommerceController_deleteProductDownload",
+      "method": "DELETE",
+      "path": "/sites/{siteId}/products/{productId}/download",
+      "sdk": "commerce.deleteProductDownload",
+      "response": "api-client"
+    },
+    {
+      "key": "CommerceController_exportAccounting",
+      "method": "GET",
+      "path": "/sites/{siteId}/orders/accounting.csv",
+      "sdk": "commerce.exportAccounting",
+      "response": "csv"
+    },
+    {
+      "key": "CommerceController_exportOrders",
+      "method": "GET",
+      "path": "/sites/{siteId}/orders/export.csv",
+      "sdk": "commerce.exportOrders",
+      "response": "csv"
+    },
+    {
+      "key": "CommerceController_exportProducts",
+      "method": "GET",
+      "path": "/sites/{siteId}/products/export.csv",
+      "sdk": "commerce.exportProducts",
+      "response": "csv"
+    },
+    {
+      "key": "CommerceController_getCollection",
+      "method": "GET",
+      "path": "/sites/{siteId}/collections/{collectionId}",
+      "sdk": "commerce.getCollection",
+      "response": "api-client"
+    },
+    {
+      "key": "CommerceController_getCoupon",
+      "method": "GET",
+      "path": "/sites/{siteId}/coupons/{couponId}",
+      "sdk": "commerce.getCoupon",
+      "response": "api-client"
+    },
+    {
+      "key": "CommerceController_getCustomerDetail",
+      "method": "GET",
+      "path": "/sites/{siteId}/customers/{customerId}",
+      "sdk": "commerce.getCustomerDetail",
+      "response": "api-client"
+    },
+    {
+      "key": "CommerceController_getOrder",
+      "method": "GET",
+      "path": "/sites/{siteId}/orders/{orderId}",
+      "sdk": "commerce.getOrder",
+      "response": "api-client"
+    },
+    {
+      "key": "CommerceController_getProduct",
+      "method": "GET",
+      "path": "/sites/{siteId}/products/{productId}",
+      "sdk": "commerce.getProduct",
+      "response": "api-client"
+    },
+    {
+      "key": "CommerceController_importExternalCatalog",
+      "method": "POST",
+      "path": "/sites/{siteId}/products/import/external",
+      "sdk": "commerce.importExternalCatalog",
+      "response": "api-client"
+    },
+    {
+      "key": "CommerceController_importProducts",
+      "method": "POST",
+      "path": "/sites/{siteId}/products/import",
+      "sdk": "commerce.importProducts",
+      "response": "api-client"
+    },
+    {
+      "key": "CommerceController_listAbandonedCarts",
+      "method": "GET",
+      "path": "/sites/{siteId}/abandoned-carts",
+      "sdk": "commerce.iterateAbandonedCarts",
+      "response": "paginate"
+    },
+    {
+      "key": "CommerceController_listAbandonedCarts",
+      "method": "GET",
+      "path": "/sites/{siteId}/abandoned-carts",
+      "sdk": "commerce.listAbandonedCarts",
+      "response": "api-client"
+    },
+    {
+      "key": "CommerceController_listCollections",
+      "method": "GET",
+      "path": "/sites/{siteId}/collections",
+      "sdk": "commerce.listCollections",
+      "response": "api-client"
+    },
+    {
+      "key": "CommerceController_listCoupons",
+      "method": "GET",
+      "path": "/sites/{siteId}/coupons",
+      "sdk": "commerce.iterateCoupons",
+      "response": "paginate"
+    },
+    {
+      "key": "CommerceController_listCoupons",
+      "method": "GET",
+      "path": "/sites/{siteId}/coupons",
+      "sdk": "commerce.listCoupons",
+      "response": "api-client"
+    },
+    {
+      "key": "CommerceController_listCustomers",
+      "method": "GET",
+      "path": "/sites/{siteId}/customers",
+      "sdk": "commerce.iterateCustomers",
+      "response": "paginate"
+    },
+    {
+      "key": "CommerceController_listCustomers",
+      "method": "GET",
+      "path": "/sites/{siteId}/customers",
+      "sdk": "commerce.listCustomers",
+      "response": "api-client"
+    },
+    {
+      "key": "CommerceController_listGiftCards",
+      "method": "GET",
+      "path": "/sites/{siteId}/gift-cards",
+      "sdk": "commerce.iterateGiftCards",
+      "response": "paginate"
+    },
+    {
+      "key": "CommerceController_listGiftCards",
+      "method": "GET",
+      "path": "/sites/{siteId}/gift-cards",
+      "sdk": "commerce.listGiftCards",
+      "response": "api-client"
+    },
+    {
+      "key": "CommerceController_listOrders",
+      "method": "GET",
+      "path": "/sites/{siteId}/orders",
+      "sdk": "commerce.iterateOrders",
+      "response": "paginate"
+    },
+    {
+      "key": "CommerceController_listOrders",
+      "method": "GET",
+      "path": "/sites/{siteId}/orders",
+      "sdk": "commerce.listOrders",
+      "response": "api-client"
+    },
+    {
+      "key": "CommerceController_listPriceTiers",
+      "method": "GET",
+      "path": "/sites/{siteId}/price-tiers",
+      "sdk": "commerce.listPriceTiers",
+      "response": "api-client"
+    },
+    {
+      "key": "CommerceController_listProducts",
+      "method": "GET",
+      "path": "/sites/{siteId}/products",
+      "sdk": "commerce.iterateProducts",
+      "response": "paginate"
+    },
+    {
+      "key": "CommerceController_listProducts",
+      "method": "GET",
+      "path": "/sites/{siteId}/products",
+      "sdk": "commerce.listProducts",
+      "response": "api-client"
+    },
+    {
+      "key": "CommerceController_listRefunds",
+      "method": "GET",
+      "path": "/sites/{siteId}/orders/{orderId}/refunds",
+      "sdk": "commerce.listOrderRefunds",
+      "response": "api-client"
+    },
+    {
+      "key": "CommerceController_listReturns",
+      "method": "GET",
+      "path": "/sites/{siteId}/returns",
+      "sdk": "commerce.listReturns",
+      "response": "api-client"
+    },
+    {
+      "key": "CommerceController_listReviews",
+      "method": "GET",
+      "path": "/sites/{siteId}/reviews",
+      "sdk": "commerce.iterateReviews",
+      "response": "paginate"
+    },
+    {
+      "key": "CommerceController_listReviews",
+      "method": "GET",
+      "path": "/sites/{siteId}/reviews",
+      "sdk": "commerce.listReviews",
+      "response": "api-client"
+    },
+    {
+      "key": "CommerceController_listShipments",
+      "method": "GET",
+      "path": "/sites/{siteId}/orders/{orderId}/shipments",
+      "sdk": "commerce.listShipments",
+      "response": "api-client"
+    },
+    {
+      "key": "CommerceController_listTips",
+      "method": "GET",
+      "path": "/sites/{siteId}/tips",
+      "sdk": "commerce.iterateTips",
+      "response": "paginate"
+    },
+    {
+      "key": "CommerceController_listTips",
+      "method": "GET",
+      "path": "/sites/{siteId}/tips",
+      "sdk": "commerce.listTips",
+      "response": "api-client"
+    },
+    {
+      "key": "CommerceController_moderateReview",
+      "method": "POST",
+      "path": "/sites/{siteId}/reviews/{reviewId}/moderate",
+      "sdk": "commerce.moderateReview",
+      "response": "api-client"
+    },
+    {
+      "key": "CommerceController_orderEditHistory",
+      "method": "GET",
+      "path": "/sites/{siteId}/orders/{orderId}/edits",
+      "sdk": "commerce.listOrderEdits",
+      "response": "api-client"
+    },
+    {
+      "key": "CommerceController_ownerReviewPhoto",
+      "method": "GET",
+      "path": "/sites/{siteId}/reviews/{reviewId}/photos/{photoId}/owner",
+      "sdk": "commerce.getReviewPhoto",
+      "response": "api-client"
+    },
+    {
+      "key": "CommerceController_packingSlip",
+      "method": "GET",
+      "path": "/sites/{siteId}/orders/{orderId}/packing-slip",
+      "sdk": "commerce.getPackingSlip",
+      "response": "override"
+    },
+    {
+      "key": "CommerceController_receiveReturn",
+      "method": "POST",
+      "path": "/sites/{siteId}/returns/{returnId}/receive",
+      "sdk": "commerce.receiveReturn",
+      "response": "api-client"
+    },
+    {
+      "key": "CommerceController_removeReviewPhoto",
+      "method": "DELETE",
+      "path": "/sites/{siteId}/reviews/{reviewId}/photos/{photoId}",
+      "sdk": "commerce.removeReviewPhoto",
+      "response": "api-client"
+    },
+    {
+      "key": "CommerceController_resendDownloadLinks",
+      "method": "POST",
+      "path": "/sites/{siteId}/orders/{orderId}/download-links",
+      "sdk": "commerce.resendDownloadLinks",
+      "response": "api-client"
+    },
+    {
+      "key": "CommerceController_returnRefundPreview",
+      "method": "GET",
+      "path": "/sites/{siteId}/returns/{returnId}/refund-preview",
+      "sdk": "commerce.previewReturnRefund",
+      "response": "api-client"
+    },
+    {
+      "key": "CommerceController_revokeCustomerSessions",
+      "method": "POST",
+      "path": "/sites/{siteId}/customers/{customerId}/sessions/revoke-all",
+      "sdk": "commerce.revokeCustomerSessions",
+      "response": "api-client"
+    },
+    {
+      "key": "CommerceController_setFulfillment",
+      "method": "POST",
+      "path": "/sites/{siteId}/orders/{orderId}/fulfillment",
+      "sdk": "commerce.setOrderFulfillment",
+      "response": "api-client"
+    },
+    {
+      "key": "CommerceController_setGiftMessage",
+      "method": "POST",
+      "path": "/sites/{siteId}/orders/{orderId}/gift-message",
+      "sdk": "commerce.setOrderGiftMessage",
+      "response": "api-client"
+    },
+    {
+      "key": "CommerceController_setOrderStatus",
+      "method": "POST",
+      "path": "/sites/{siteId}/orders/{orderId}/status",
+      "sdk": "commerce.setOrderStatus",
+      "response": "api-client"
+    },
+    {
+      "key": "CommerceController_storeSummary",
+      "method": "GET",
+      "path": "/sites/{siteId}/store/summary",
+      "sdk": "commerce.getStoreSummary",
+      "response": "api-client"
+    },
+    {
+      "key": "CommerceController_subscriptionAnalytics",
+      "method": "GET",
+      "path": "/sites/{siteId}/store/subscriptions/analytics",
+      "sdk": "commerce.getSubscriptionAnalytics",
+      "response": "api-client"
+    },
+    {
+      "key": "CommerceController_suggestedUnits",
+      "method": "GET",
+      "path": "/sites/{siteId}/commerce/suggested-units",
+      "sdk": "commerce.getSuggestedUnits",
+      "response": "api-client"
+    },
+    {
+      "key": "CommerceController_taxReadiness",
+      "method": "GET",
+      "path": "/sites/{siteId}/commerce/tax-readiness",
+      "sdk": "commerce.getTaxReadiness",
+      "response": "api-client"
+    },
+    {
+      "key": "CommerceController_updateCollection",
+      "method": "PUT",
+      "path": "/sites/{siteId}/collections/{collectionId}",
+      "sdk": "commerce.updateCollection",
+      "response": "api-client"
+    },
+    {
+      "key": "CommerceController_updateCoupon",
+      "method": "PUT",
+      "path": "/sites/{siteId}/coupons/{couponId}",
+      "sdk": "commerce.updateCoupon",
+      "response": "api-client"
+    },
+    {
+      "key": "CommerceController_updateCustomer",
+      "method": "PATCH",
+      "path": "/sites/{siteId}/customers/{customerId}",
+      "sdk": "commerce.updateCustomer",
+      "response": "api-client"
+    },
+    {
+      "key": "CommerceController_updateProduct",
+      "method": "PUT",
+      "path": "/sites/{siteId}/products/{productId}",
+      "sdk": "commerce.updateProduct",
+      "response": "api-client"
+    },
+    {
+      "key": "CommerceController_updateProductWithDownload",
+      "method": "PUT",
+      "path": "/sites/{siteId}/products/{productId}/with-download",
+      "sdk": "commerce.updateProductWithDownload",
+      "response": "api-client"
+    },
+    {
+      "key": "CommerceController_uploadProductDownload",
+      "method": "POST",
+      "path": "/sites/{siteId}/products/{productId}/download",
+      "sdk": "commerce.uploadProductDownload",
+      "response": "api-client"
+    },
+    {
+      "key": "ConnectController_payouts",
+      "method": "GET",
+      "path": "/sites/{siteId}/commerce/payouts",
+      "sdk": "commerce.listPayouts",
+      "response": "api-client"
+    },
+    {
+      "key": "ConnectController_status",
+      "method": "GET",
+      "path": "/sites/{siteId}/commerce/connect/status",
+      "sdk": "commerce.getPaymentsStatus",
+      "response": "api-client"
+    },
+    {
+      "key": "CustomerPasskeysController_ownerCount",
+      "method": "GET",
+      "path": "/sites/{siteId}/customers/{customerId}/passkeys",
+      "sdk": "commerce.countCustomerPasskeys",
+      "response": "api-client"
+    },
+    {
+      "key": "CustomerPasskeysController_ownerRemoveAll",
+      "method": "DELETE",
+      "path": "/sites/{siteId}/customers/{customerId}/passkeys",
+      "sdk": "commerce.removeCustomerPasskeys",
+      "response": "api-client"
+    },
+    {
+      "key": "FulfilmentController_readyForPickup",
+      "method": "POST",
+      "path": "/sites/{siteId}/orders/{orderId}/ready-for-pickup",
+      "sdk": "commerce.markReadyForPickup",
+      "response": "api-client"
+    },
+    {
+      "key": "MembersExportController_exportMembers",
+      "method": "GET",
+      "path": "/sites/{siteId}/memberships/export.csv",
+      "sdk": "commerce.exportMembers",
+      "response": "csv"
+    },
+    {
+      "key": "MembersExportController_listMembers",
+      "method": "GET",
+      "path": "/sites/{siteId}/memberships",
+      "sdk": "commerce.iterateMembers",
+      "response": "paginate"
+    },
+    {
+      "key": "MembersExportController_listMembers",
+      "method": "GET",
+      "path": "/sites/{siteId}/memberships",
+      "sdk": "commerce.listSiteMembers",
+      "response": "api-client"
+    },
+    {
+      "key": "MembershipChangesController_ownerList",
+      "method": "GET",
+      "path": "/sites/{siteId}/customers/{customerId}/subscriptions",
+      "sdk": "commerce.listCustomerSubscriptions",
+      "response": "api-client"
+    },
+    {
+      "key": "ProductsBulkController_bulkEdit",
+      "method": "POST",
+      "path": "/sites/{siteId}/products/bulk",
+      "sdk": "commerce.bulkEditProducts",
+      "response": "api-client"
+    },
+    {
+      "key": "RetentionOffersController_create",
+      "method": "POST",
+      "path": "/sites/{siteId}/retention-offers",
+      "sdk": "commerce.createRetentionOffer",
+      "response": "api-client"
+    },
+    {
+      "key": "RetentionOffersController_list",
+      "method": "GET",
+      "path": "/sites/{siteId}/retention-offers",
+      "sdk": "commerce.listRetentionOffers",
+      "response": "api-client"
+    },
+    {
+      "key": "RetentionOffersController_remove",
+      "method": "DELETE",
+      "path": "/sites/{siteId}/retention-offers/{offerId}",
+      "sdk": "commerce.deleteRetentionOffer",
+      "response": "api-client"
+    },
+    {
+      "key": "RetentionOffersController_update",
+      "method": "PUT",
+      "path": "/sites/{siteId}/retention-offers/{offerId}",
+      "sdk": "commerce.updateRetentionOffer",
+      "response": "api-client"
+    },
+    {
+      "key": "ReviewRequestsController_summary",
+      "method": "GET",
+      "path": "/sites/{siteId}/review-requests",
+      "sdk": "commerce.getReviewRequestSummary",
+      "response": "api-client"
+    },
+    {
+      "key": "ContactsController_addNote",
+      "method": "POST",
+      "path": "/sites/{siteId}/contacts/{email}/notes",
+      "sdk": "contacts.addNote",
+      "response": "api-client"
+    },
+    {
+      "key": "ContactsController_deleteNote",
+      "method": "DELETE",
+      "path": "/sites/{siteId}/contacts/{email}/notes/{noteId}",
+      "sdk": "contacts.deleteNote",
+      "response": "api-client"
+    },
+    {
+      "key": "ContactsController_listNotes",
+      "method": "GET",
+      "path": "/sites/{siteId}/contacts/{email}/notes",
+      "sdk": "contacts.listNotes",
+      "response": "api-client"
+    },
+    {
+      "key": "ContactsController_timeline",
+      "method": "GET",
+      "path": "/sites/{siteId}/contacts/{email}/timeline",
+      "sdk": "contacts.iterateTimeline",
+      "response": "paginate"
+    },
+    {
+      "key": "ContactsController_timeline",
+      "method": "GET",
+      "path": "/sites/{siteId}/contacts/{email}/timeline",
+      "sdk": "contacts.getTimeline",
+      "response": "api-client"
+    },
+    {
+      "key": "ContactsController_updateNote",
+      "method": "PATCH",
+      "path": "/sites/{siteId}/contacts/{email}/notes/{noteId}",
+      "sdk": "contacts.updateNote",
+      "response": "api-client"
+    },
+    {
+      "key": "CoursesController_addLesson",
+      "method": "POST",
+      "path": "/sites/{siteId}/courses/{courseId}/lessons",
+      "sdk": "courses.addLesson",
+      "response": "api-client"
+    },
+    {
+      "key": "CoursesController_addModule",
+      "method": "POST",
+      "path": "/sites/{siteId}/courses/{courseId}/modules",
+      "sdk": "courses.addModule",
+      "response": "api-client"
+    },
+    {
+      "key": "CoursesController_allStudents",
+      "method": "GET",
+      "path": "/sites/{siteId}/courses/students",
+      "sdk": "courses.iterateAllStudents",
+      "response": "paginate"
+    },
+    {
+      "key": "CoursesController_allStudents",
+      "method": "GET",
+      "path": "/sites/{siteId}/courses/students",
+      "sdk": "courses.listAllStudents",
+      "response": "api-client"
+    },
+    {
+      "key": "CoursesController_allStudentsCsv",
+      "method": "GET",
+      "path": "/sites/{siteId}/courses/students.csv",
+      "sdk": "courses.exportAllStudents",
+      "response": "csv"
+    },
+    {
+      "key": "CoursesController_create",
+      "method": "POST",
+      "path": "/sites/{siteId}/courses",
+      "sdk": "courses.createCourse",
+      "response": "api-client"
+    },
+    {
+      "key": "CoursesController_get",
+      "method": "GET",
+      "path": "/sites/{siteId}/courses/{courseId}",
+      "sdk": "courses.getCourse",
+      "response": "api-client"
+    },
+    {
+      "key": "CoursesController_getSettings",
+      "method": "GET",
+      "path": "/sites/{siteId}/courses/settings",
+      "sdk": "courses.getSettings",
+      "response": "api-client"
+    },
+    {
+      "key": "CoursesController_grant",
+      "method": "POST",
+      "path": "/sites/{siteId}/courses/{courseId}/students",
+      "sdk": "courses.grantAccess",
+      "response": "api-client"
+    },
+    {
+      "key": "CoursesController_list",
+      "method": "GET",
+      "path": "/sites/{siteId}/courses",
+      "sdk": "courses.listCourses",
+      "response": "api-client"
+    },
+    {
+      "key": "CoursesController_remove",
+      "method": "DELETE",
+      "path": "/sites/{siteId}/courses/{courseId}",
+      "sdk": "courses.deleteCourse",
+      "response": "api-client"
+    },
+    {
+      "key": "CoursesController_removeLesson",
+      "method": "DELETE",
+      "path": "/sites/{siteId}/courses/{courseId}/lessons/{lessonId}",
+      "sdk": "courses.removeLesson",
+      "response": "api-client"
+    },
+    {
+      "key": "CoursesController_removeModule",
+      "method": "DELETE",
+      "path": "/sites/{siteId}/courses/{courseId}/modules/{moduleId}",
+      "sdk": "courses.removeModule",
+      "response": "api-client"
+    },
+    {
+      "key": "CoursesController_reorder",
+      "method": "PUT",
+      "path": "/sites/{siteId}/courses/{courseId}/order",
+      "sdk": "courses.reorderCourse",
+      "response": "api-client"
+    },
+    {
+      "key": "CoursesController_revoke",
+      "method": "POST",
+      "path": "/sites/{siteId}/courses/{courseId}/students/{enrolmentId}/revoke",
+      "sdk": "courses.revokeAccess",
+      "response": "api-client"
+    },
+    {
+      "key": "CoursesController_students",
+      "method": "GET",
+      "path": "/sites/{siteId}/courses/{courseId}/students",
+      "sdk": "courses.iterateStudents",
+      "response": "paginate"
+    },
+    {
+      "key": "CoursesController_students",
+      "method": "GET",
+      "path": "/sites/{siteId}/courses/{courseId}/students",
+      "sdk": "courses.listStudents",
+      "response": "api-client"
+    },
+    {
+      "key": "CoursesController_studentsCsv",
+      "method": "GET",
+      "path": "/sites/{siteId}/courses/{courseId}/students.csv",
+      "sdk": "courses.exportStudents",
+      "response": "csv"
+    },
+    {
+      "key": "CoursesController_update",
+      "method": "PATCH",
+      "path": "/sites/{siteId}/courses/{courseId}",
+      "sdk": "courses.updateCourse",
+      "response": "api-client"
+    },
+    {
+      "key": "CoursesController_updateLesson",
+      "method": "PATCH",
+      "path": "/sites/{siteId}/courses/{courseId}/lessons/{lessonId}",
+      "sdk": "courses.updateLesson",
+      "response": "api-client"
+    },
+    {
+      "key": "CoursesController_updateModule",
+      "method": "PATCH",
+      "path": "/sites/{siteId}/courses/{courseId}/modules/{moduleId}",
+      "sdk": "courses.updateModule",
+      "response": "api-client"
+    },
+    {
+      "key": "CoursesController_updateSettings",
+      "method": "PUT",
+      "path": "/sites/{siteId}/courses/settings",
+      "sdk": "courses.updateSettings",
+      "response": "api-client"
+    },
+    {
+      "key": "DomainsController_add",
+      "method": "POST",
+      "path": "/sites/{siteId}/domains",
+      "sdk": "domains.addDomain",
+      "response": "api-client"
+    },
+    {
+      "key": "DomainsController_addRecord",
+      "method": "POST",
+      "path": "/sites/{siteId}/domains/{id}/records",
+      "sdk": "domains.addDnsRecord",
+      "response": "api-client"
+    },
+    {
+      "key": "DomainsController_disableSending",
+      "method": "DELETE",
+      "path": "/sites/{siteId}/domains/{id}/sending",
+      "sdk": "domains.disableSendingDomain",
+      "response": "api-client"
+    },
+    {
+      "key": "DomainsController_dnssec",
+      "method": "GET",
+      "path": "/sites/{siteId}/domains/{id}/dnssec",
+      "sdk": "domains.getDnssecStatus",
+      "response": "api-client"
+    },
+    {
+      "key": "DomainsController_emailPresets",
+      "method": "GET",
+      "path": "/domains/email-presets",
+      "sdk": "domains.listEmailPresets",
+      "response": "api-client"
+    },
+    {
+      "key": "DomainsController_enableSending",
+      "method": "POST",
+      "path": "/sites/{siteId}/domains/{id}/sending",
+      "sdk": "domains.enableSendingDomain",
+      "response": "api-client"
+    },
+    {
+      "key": "DomainsController_list",
+      "method": "GET",
+      "path": "/sites/{siteId}/domains",
+      "sdk": "domains.listDomains",
+      "response": "api-client"
+    },
+    {
+      "key": "DomainsController_listForwards",
+      "method": "GET",
+      "path": "/sites/{siteId}/domains/{id}/email-forwards",
+      "sdk": "domains.listEmailForwards",
+      "response": "api-client"
+    },
+    {
+      "key": "DomainsController_listRecords",
+      "method": "GET",
+      "path": "/sites/{siteId}/domains/{id}/records",
+      "sdk": "domains.listDnsRecords",
+      "response": "api-client"
+    },
+    {
+      "key": "DomainsController_listRegistered",
+      "method": "GET",
+      "path": "/account/registered-domains",
+      "sdk": "domains.listRegisteredDomains",
+      "response": "api-client"
+    },
+    {
+      "key": "DomainsController_refreshSending",
+      "method": "POST",
+      "path": "/sites/{siteId}/domains/{id}/sending/refresh",
+      "sdk": "domains.refreshSendingDomain",
+      "response": "api-client"
+    },
+    {
+      "key": "DomainsController_removeRecord",
+      "method": "DELETE",
+      "path": "/sites/{siteId}/domains/{id}/records/{recordId}",
+      "sdk": "domains.removeDnsRecord",
+      "response": "api-client"
+    },
+    {
+      "key": "DomainsController_searchDomains",
+      "method": "GET",
+      "path": "/domains/search",
+      "sdk": "domains.searchDomains",
+      "response": "api-client"
+    },
+    {
+      "key": "DomainsController_updateRecord",
+      "method": "PATCH",
+      "path": "/sites/{siteId}/domains/{id}/records/{recordId}",
+      "sdk": "domains.updateDnsRecord",
+      "response": "api-client"
+    },
+    {
+      "key": "DomainsController_verify",
+      "method": "POST",
+      "path": "/sites/{siteId}/domains/{id}/verify",
+      "sdk": "domains.verifyDomain",
+      "response": "api-client"
+    },
+    {
+      "key": "DomainsController_whois",
+      "method": "GET",
+      "path": "/domains/whois",
+      "sdk": "domains.whoisDomain",
+      "response": "api-client"
+    },
+    {
+      "key": "DonationsController_createCampaign",
+      "method": "POST",
+      "path": "/sites/{siteId}/donations/campaigns",
+      "sdk": "donations.createCampaign",
+      "response": "api-client"
+    },
+    {
+      "key": "DonationsController_deleteCampaign",
+      "method": "DELETE",
+      "path": "/sites/{siteId}/donations/campaigns/{campaignId}",
+      "sdk": "donations.deleteCampaign",
+      "response": "api-client"
+    },
+    {
+      "key": "DonationsController_exportCsv",
+      "method": "GET",
+      "path": "/sites/{siteId}/donations/export.csv",
+      "sdk": "donations.exportDonations",
+      "response": "csv"
+    },
+    {
+      "key": "DonationsController_getGift",
+      "method": "GET",
+      "path": "/sites/{siteId}/donations/gifts/{donationId}",
+      "sdk": "donations.getGift",
+      "response": "api-client"
+    },
+    {
+      "key": "DonationsController_listGifts",
+      "method": "GET",
+      "path": "/sites/{siteId}/donations/gifts",
+      "sdk": "donations.listGifts",
+      "response": "api-client"
+    },
+    {
+      "key": "DonationsController_listRecurring",
+      "method": "GET",
+      "path": "/sites/{siteId}/donations/recurring",
+      "sdk": "donations.iterateRecurringDonations",
+      "response": "paginate"
+    },
+    {
+      "key": "DonationsController_listRecurring",
+      "method": "GET",
+      "path": "/sites/{siteId}/donations/recurring",
+      "sdk": "donations.listRecurringDonations",
+      "response": "api-client"
+    },
+    {
+      "key": "DonationsController_overview",
+      "method": "GET",
+      "path": "/sites/{siteId}/donations",
+      "sdk": "donations.getOverview",
+      "response": "api-client"
+    },
+    {
+      "key": "DonationsController_updateCampaign",
+      "method": "PATCH",
+      "path": "/sites/{siteId}/donations/campaigns/{campaignId}",
+      "sdk": "donations.updateCampaign",
+      "response": "api-client"
+    },
+    {
+      "key": "DonationsController_updateSettings",
+      "method": "PUT",
+      "path": "/sites/{siteId}/donations/settings",
+      "sdk": "donations.updateSettings",
+      "response": "api-client"
+    },
+    {
+      "key": "EventsController_attendees",
+      "method": "GET",
+      "path": "/sites/{siteId}/events/{eventId}/attendees.csv",
+      "sdk": "events.exportAttendees",
+      "response": "csv"
+    },
+    {
+      "key": "EventsController_cancelPreview",
+      "method": "GET",
+      "path": "/sites/{siteId}/events/{eventId}/cancel-preview",
+      "sdk": "events.getCancelPreview",
+      "response": "api-client"
+    },
+    {
+      "key": "EventsController_checkIn",
+      "method": "POST",
+      "path": "/sites/{siteId}/events/{eventId}/check-in",
+      "sdk": "events.checkInTicket",
+      "response": "api-client"
+    },
+    {
+      "key": "EventsController_create",
+      "method": "POST",
+      "path": "/sites/{siteId}/events",
+      "sdk": "events.createEvent",
+      "response": "api-client"
+    },
+    {
+      "key": "EventsController_createType",
+      "method": "POST",
+      "path": "/sites/{siteId}/events/{eventId}/ticket-types",
+      "sdk": "events.createTicketType",
+      "response": "api-client"
+    },
+    {
+      "key": "EventsController_deleteType",
+      "method": "DELETE",
+      "path": "/sites/{siteId}/events/{eventId}/ticket-types/{typeId}",
+      "sdk": "events.deleteTicketType",
+      "response": "api-client"
+    },
+    {
+      "key": "EventsController_door",
+      "method": "GET",
+      "path": "/sites/{siteId}/events/{eventId}/door",
+      "sdk": "events.getDoor",
+      "response": "api-client"
+    },
+    {
+      "key": "EventsController_duplicate",
+      "method": "POST",
+      "path": "/sites/{siteId}/events/{eventId}/duplicate",
+      "sdk": "events.duplicateEvent",
+      "response": "api-client"
+    },
+    {
+      "key": "EventsController_get",
+      "method": "GET",
+      "path": "/sites/{siteId}/events/{eventId}",
+      "sdk": "events.getEvent",
+      "response": "api-client"
+    },
+    {
+      "key": "EventsController_getSettings",
+      "method": "GET",
+      "path": "/sites/{siteId}/events/settings",
+      "sdk": "events.getSettings",
+      "response": "api-client"
+    },
+    {
+      "key": "EventsController_list",
+      "method": "GET",
+      "path": "/sites/{siteId}/events",
+      "sdk": "events.iterateEvents",
+      "response": "paginate"
+    },
+    {
+      "key": "EventsController_list",
+      "method": "GET",
+      "path": "/sites/{siteId}/events",
+      "sdk": "events.listEvents",
+      "response": "api-client"
+    },
+    {
+      "key": "EventsController_orders",
+      "method": "GET",
+      "path": "/sites/{siteId}/events/{eventId}/orders",
+      "sdk": "events.listOrders",
+      "response": "api-client"
+    },
+    {
+      "key": "EventsController_payments",
+      "method": "GET",
+      "path": "/sites/{siteId}/events/payments",
+      "sdk": "events.getPayments",
+      "response": "api-client"
+    },
+    {
+      "key": "EventsController_publish",
+      "method": "POST",
+      "path": "/sites/{siteId}/events/{eventId}/publish",
+      "sdk": "events.publishEvent",
+      "response": "api-client"
+    },
+    {
+      "key": "EventsController_remove",
+      "method": "DELETE",
+      "path": "/sites/{siteId}/events/{eventId}",
+      "sdk": "events.deleteEvent",
+      "response": "api-client"
+    },
+    {
+      "key": "EventsController_renameTicket",
+      "method": "PATCH",
+      "path": "/sites/{siteId}/events/{eventId}/tickets/{ticketId}",
+      "sdk": "events.renameTicket",
+      "response": "api-client"
+    },
+    {
+      "key": "EventsController_undoCheckIn",
+      "method": "POST",
+      "path": "/sites/{siteId}/events/{eventId}/tickets/{ticketId}/undo-check-in",
+      "sdk": "events.undoCheckIn",
+      "response": "api-client"
+    },
+    {
+      "key": "EventsController_unpublish",
+      "method": "POST",
+      "path": "/sites/{siteId}/events/{eventId}/unpublish",
+      "sdk": "events.unpublishEvent",
+      "response": "api-client"
+    },
+    {
+      "key": "EventsController_update",
+      "method": "PATCH",
+      "path": "/sites/{siteId}/events/{eventId}",
+      "sdk": "events.updateEvent",
+      "response": "api-client"
+    },
+    {
+      "key": "EventsController_updateSettings",
+      "method": "PUT",
+      "path": "/sites/{siteId}/events/settings",
+      "sdk": "events.updateSettings",
+      "response": "api-client"
+    },
+    {
+      "key": "EventsController_updateType",
+      "method": "PATCH",
+      "path": "/sites/{siteId}/events/{eventId}/ticket-types/{typeId}",
+      "sdk": "events.updateTicketType",
+      "response": "api-client"
+    },
+    {
+      "key": "FormUploadsController_download",
+      "method": "GET",
+      "path": "/sites/{siteId}/form-uploads/{fileId}",
+      "sdk": "forms.downloadUpload",
+      "response": "api-client"
+    },
+    {
+      "key": "FormUploadsController_usage",
+      "method": "GET",
+      "path": "/sites/{siteId}/form-uploads/usage",
+      "sdk": "forms.getUploadUsage",
+      "response": "api-client"
+    },
+    {
+      "key": "GlobalBlocksController_create",
+      "method": "POST",
+      "path": "/sites/{siteId}/global-blocks",
+      "sdk": "globalBlocks.createGlobalBlock",
+      "response": "api-client",
+      "untyped": true
+    },
+    {
+      "key": "GlobalBlocksController_get",
+      "method": "GET",
+      "path": "/sites/{siteId}/global-blocks/{id}",
+      "sdk": "globalBlocks.getGlobalBlock",
+      "response": "api-client",
+      "untyped": true
+    },
+    {
+      "key": "GlobalBlocksController_list",
+      "method": "GET",
+      "path": "/sites/{siteId}/global-blocks",
+      "sdk": "globalBlocks.listGlobalBlocks",
+      "response": "api-client",
+      "untyped": true
+    },
+    {
+      "key": "GlobalBlocksController_remove",
+      "method": "DELETE",
+      "path": "/sites/{siteId}/global-blocks/{id}",
+      "sdk": "globalBlocks.deleteGlobalBlock",
+      "response": "api-client"
+    },
+    {
+      "key": "GlobalBlocksController_update",
+      "method": "PUT",
+      "path": "/sites/{siteId}/global-blocks/{id}",
+      "sdk": "globalBlocks.updateGlobalBlock",
+      "response": "api-client",
+      "untyped": true
+    },
+    {
+      "key": "InvoicingController_createInvoice",
+      "method": "POST",
+      "path": "/sites/{siteId}/invoicing/invoices",
+      "sdk": "invoicing.createInvoice",
+      "response": "api-client"
+    },
+    {
+      "key": "InvoicingController_createPayLink",
+      "method": "POST",
+      "path": "/sites/{siteId}/invoicing/pay-links",
+      "sdk": "invoicing.createPayLink",
+      "response": "api-client"
+    },
+    {
+      "key": "InvoicingController_createQuote",
+      "method": "POST",
+      "path": "/sites/{siteId}/invoicing/quotes",
+      "sdk": "invoicing.createQuote",
+      "response": "api-client"
+    },
+    {
+      "key": "InvoicingController_createSchedule",
+      "method": "POST",
+      "path": "/sites/{siteId}/invoicing/schedules",
+      "sdk": "invoicing.createSchedule",
+      "response": "api-client"
+    },
+    {
+      "key": "InvoicingController_deleteInvoice",
+      "method": "DELETE",
+      "path": "/sites/{siteId}/invoicing/invoices/{invoiceId}",
+      "sdk": "invoicing.deleteInvoice",
+      "response": "api-client"
+    },
+    {
+      "key": "InvoicingController_deletePayLink",
+      "method": "DELETE",
+      "path": "/sites/{siteId}/invoicing/pay-links/{linkId}",
+      "sdk": "invoicing.deletePayLink",
+      "response": "api-client"
+    },
+    {
+      "key": "InvoicingController_deleteQuote",
+      "method": "DELETE",
+      "path": "/sites/{siteId}/invoicing/quotes/{quoteId}",
+      "sdk": "invoicing.deleteQuote",
+      "response": "api-client"
+    },
+    {
+      "key": "InvoicingController_deleteSchedule",
+      "method": "DELETE",
+      "path": "/sites/{siteId}/invoicing/schedules/{scheduleId}",
+      "sdk": "invoicing.deleteSchedule",
+      "response": "api-client"
+    },
+    {
+      "key": "InvoicingController_duplicateInvoice",
+      "method": "POST",
+      "path": "/sites/{siteId}/invoicing/invoices/{invoiceId}/duplicate",
+      "sdk": "invoicing.duplicateInvoice",
+      "response": "api-client"
+    },
+    {
+      "key": "InvoicingController_getInvoice",
+      "method": "GET",
+      "path": "/sites/{siteId}/invoicing/invoices/{invoiceId}",
+      "sdk": "invoicing.getInvoice",
+      "response": "api-client"
+    },
+    {
+      "key": "InvoicingController_getPayLink",
+      "method": "GET",
+      "path": "/sites/{siteId}/invoicing/pay-links/{linkId}",
+      "sdk": "invoicing.getPayLink",
+      "response": "api-client"
+    },
+    {
+      "key": "InvoicingController_getQuote",
+      "method": "GET",
+      "path": "/sites/{siteId}/invoicing/quotes/{quoteId}",
+      "sdk": "invoicing.getQuote",
+      "response": "api-client"
+    },
+    {
+      "key": "InvoicingController_getSchedule",
+      "method": "GET",
+      "path": "/sites/{siteId}/invoicing/schedules/{scheduleId}",
+      "sdk": "invoicing.getSchedule",
+      "response": "api-client"
+    },
+    {
+      "key": "InvoicingController_getSettings",
+      "method": "GET",
+      "path": "/sites/{siteId}/invoicing/settings",
+      "sdk": "invoicing.getSettings",
+      "response": "api-client"
+    },
+    {
+      "key": "InvoicingController_listInvoices",
+      "method": "GET",
+      "path": "/sites/{siteId}/invoicing/invoices",
+      "sdk": "invoicing.iterateInvoices",
+      "response": "paginate"
+    },
+    {
+      "key": "InvoicingController_listInvoices",
+      "method": "GET",
+      "path": "/sites/{siteId}/invoicing/invoices",
+      "sdk": "invoicing.listInvoices",
+      "response": "api-client"
+    },
+    {
+      "key": "InvoicingController_listPayLinks",
+      "method": "GET",
+      "path": "/sites/{siteId}/invoicing/pay-links",
+      "sdk": "invoicing.listPayLinks",
+      "response": "api-client"
+    },
+    {
+      "key": "InvoicingController_listQuotes",
+      "method": "GET",
+      "path": "/sites/{siteId}/invoicing/quotes",
+      "sdk": "invoicing.iterateQuotes",
+      "response": "paginate"
+    },
+    {
+      "key": "InvoicingController_listQuotes",
+      "method": "GET",
+      "path": "/sites/{siteId}/invoicing/quotes",
+      "sdk": "invoicing.listQuotes",
+      "response": "api-client"
+    },
+    {
+      "key": "InvoicingController_listSchedules",
+      "method": "GET",
+      "path": "/sites/{siteId}/invoicing/schedules",
+      "sdk": "invoicing.iterateSchedules",
+      "response": "paginate"
+    },
+    {
+      "key": "InvoicingController_listSchedules",
+      "method": "GET",
+      "path": "/sites/{siteId}/invoicing/schedules",
+      "sdk": "invoicing.listSchedules",
+      "response": "api-client"
+    },
+    {
+      "key": "InvoicingController_overview",
+      "method": "GET",
+      "path": "/sites/{siteId}/invoicing",
+      "sdk": "invoicing.getOverview",
+      "response": "api-client"
+    },
+    {
+      "key": "InvoicingController_pauseSchedule",
+      "method": "POST",
+      "path": "/sites/{siteId}/invoicing/schedules/{scheduleId}/pause",
+      "sdk": "invoicing.pauseSchedule",
+      "response": "api-client"
+    },
+    {
+      "key": "InvoicingController_payLinkOrders",
+      "method": "GET",
+      "path": "/sites/{siteId}/invoicing/pay-links/{linkId}/orders",
+      "sdk": "invoicing.listPayLinkOrders",
+      "response": "api-client"
+    },
+    {
+      "key": "InvoicingController_printInvoice",
+      "method": "GET",
+      "path": "/sites/{siteId}/invoicing/invoices/{invoiceId}/print",
+      "sdk": "invoicing.printInvoice",
+      "response": "override"
+    },
+    {
+      "key": "InvoicingController_recordPayment",
+      "method": "POST",
+      "path": "/sites/{siteId}/invoicing/invoices/{invoiceId}/payments",
+      "sdk": "invoicing.recordPayment",
+      "response": "api-client"
+    },
+    {
+      "key": "InvoicingController_remindInvoice",
+      "method": "POST",
+      "path": "/sites/{siteId}/invoicing/invoices/{invoiceId}/remind",
+      "sdk": "invoicing.remindInvoice",
+      "response": "api-client"
+    },
+    {
+      "key": "InvoicingController_resendInvoice",
+      "method": "POST",
+      "path": "/sites/{siteId}/invoicing/invoices/{invoiceId}/resend",
+      "sdk": "invoicing.resendInvoice",
+      "response": "api-client"
+    },
+    {
+      "key": "InvoicingController_resendQuote",
+      "method": "POST",
+      "path": "/sites/{siteId}/invoicing/quotes/{quoteId}/resend",
+      "sdk": "invoicing.resendQuote",
+      "response": "api-client"
+    },
+    {
+      "key": "InvoicingController_resumeSchedule",
+      "method": "POST",
+      "path": "/sites/{siteId}/invoicing/schedules/{scheduleId}/resume",
+      "sdk": "invoicing.resumeSchedule",
+      "response": "api-client"
+    },
+    {
+      "key": "InvoicingController_sendInvoice",
+      "method": "POST",
+      "path": "/sites/{siteId}/invoicing/invoices/{invoiceId}/send",
+      "sdk": "invoicing.sendInvoice",
+      "response": "api-client"
+    },
+    {
+      "key": "InvoicingController_sendQuote",
+      "method": "POST",
+      "path": "/sites/{siteId}/invoicing/quotes/{quoteId}/send",
+      "sdk": "invoicing.sendQuote",
+      "response": "api-client"
+    },
+    {
+      "key": "InvoicingController_updateInvoice",
+      "method": "PATCH",
+      "path": "/sites/{siteId}/invoicing/invoices/{invoiceId}",
+      "sdk": "invoicing.updateInvoice",
+      "response": "api-client"
+    },
+    {
+      "key": "InvoicingController_updatePayLink",
+      "method": "PATCH",
+      "path": "/sites/{siteId}/invoicing/pay-links/{linkId}",
+      "sdk": "invoicing.updatePayLink",
+      "response": "api-client"
+    },
+    {
+      "key": "InvoicingController_updateQuote",
+      "method": "PATCH",
+      "path": "/sites/{siteId}/invoicing/quotes/{quoteId}",
+      "sdk": "invoicing.updateQuote",
+      "response": "api-client"
+    },
+    {
+      "key": "InvoicingController_updateSchedule",
+      "method": "PATCH",
+      "path": "/sites/{siteId}/invoicing/schedules/{scheduleId}",
+      "sdk": "invoicing.updateSchedule",
+      "response": "api-client"
+    },
+    {
+      "key": "InvoicingController_updateSettings",
+      "method": "PUT",
+      "path": "/sites/{siteId}/invoicing/settings",
+      "sdk": "invoicing.updateSettings",
+      "response": "api-client"
+    },
+    {
+      "key": "InvoicingController_voidInvoice",
+      "method": "POST",
+      "path": "/sites/{siteId}/invoicing/invoices/{invoiceId}/void",
+      "sdk": "invoicing.voidInvoice",
+      "response": "api-client"
+    },
+    {
+      "key": "InvoicingController_voidQuote",
+      "method": "POST",
+      "path": "/sites/{siteId}/invoicing/quotes/{quoteId}/void",
+      "sdk": "invoicing.voidQuote",
+      "response": "api-client"
+    },
+    {
+      "key": "LoyaltyController_customer",
+      "method": "GET",
+      "path": "/sites/{siteId}/loyalty/customers/{customerId}",
+      "sdk": "loyalty.getCustomerLoyalty",
+      "response": "api-client"
+    },
+    {
+      "key": "LoyaltyController_getSettings",
+      "method": "GET",
+      "path": "/sites/{siteId}/loyalty/settings",
+      "sdk": "loyalty.getSettings",
+      "response": "api-client"
+    },
+    {
+      "key": "LoyaltyController_report",
+      "method": "GET",
+      "path": "/sites/{siteId}/loyalty/report",
+      "sdk": "loyalty.getReport",
+      "response": "api-client"
+    },
+    {
+      "key": "LoyaltyController_reportCsv",
+      "method": "GET",
+      "path": "/sites/{siteId}/loyalty/report.csv",
+      "sdk": "loyalty.exportReport",
+      "response": "csv"
+    },
+    {
+      "key": "LoyaltyController_summary",
+      "method": "GET",
+      "path": "/sites/{siteId}/loyalty/summary",
+      "sdk": "loyalty.getSummary",
+      "response": "api-client"
+    },
+    {
+      "key": "MarketplaceMonetizationController_entitlements",
+      "method": "GET",
+      "path": "/marketplace/entitlements",
+      "sdk": "marketplace.listMyEntitlements",
+      "response": "api-client"
+    },
+    {
+      "key": "MarketplaceMonetizationController_payouts",
+      "method": "GET",
+      "path": "/marketplace/payouts/list",
+      "sdk": "marketplace.listPayouts",
+      "response": "api-client"
+    },
+    {
+      "key": "MarketplaceMonetizationController_pluginAnalytics",
+      "method": "GET",
+      "path": "/plugins/mine/analytics",
+      "sdk": "marketplace.getPluginAnalytics",
+      "response": "api-client"
+    },
+    {
+      "key": "MarketplaceMonetizationController_pricePlugin",
+      "method": "POST",
+      "path": "/plugins/{pluginId}/pricing",
+      "sdk": "marketplace.setPluginPricing",
+      "response": "api-client"
+    },
+    {
+      "key": "MarketplaceMonetizationController_priceTheme",
+      "method": "POST",
+      "path": "/themes/{slug}/pricing",
+      "sdk": "marketplace.setThemePricing",
+      "response": "api-client"
+    },
+    {
+      "key": "MarketplaceMonetizationController_status",
+      "method": "GET",
+      "path": "/marketplace/payouts/status",
+      "sdk": "marketplace.getPayoutStatus",
+      "response": "api-client"
+    },
+    {
+      "key": "MarketplaceMonetizationController_themeAnalytics",
+      "method": "GET",
+      "path": "/themes/mine/analytics",
+      "sdk": "marketplace.getThemeAnalytics",
+      "response": "api-client"
+    },
+    {
+      "key": "MarketplaceReviewsController_installedSites",
+      "method": "GET",
+      "path": "/marketplace/{kind}/{refId}/installed",
+      "sdk": "marketplace.listInstalledSites",
+      "response": "api-client"
+    },
+    {
+      "key": "MarketplaceReviewsController_pluginReviewEligibility",
+      "method": "GET",
+      "path": "/plugins/{pluginId}/reviews/eligibility",
+      "sdk": "marketplace.getPluginReviewEligibility",
+      "response": "api-client"
+    },
+    {
+      "key": "MarketplaceReviewsController_reply",
+      "method": "POST",
+      "path": "/marketplace/reviews/{reviewId}/reply",
+      "sdk": "marketplace.replyToReview",
+      "response": "api-client"
+    },
+    {
+      "key": "MarketplaceReviewsController_report",
+      "method": "POST",
+      "path": "/marketplace/reviews/{reviewId}/report",
+      "sdk": "marketplace.reportReview",
+      "response": "api-client"
+    },
+    {
+      "key": "MarketplaceReviewsController_reviewPlugin",
+      "method": "POST",
+      "path": "/plugins/{pluginId}/reviews",
+      "sdk": "marketplace.reviewPlugin",
+      "response": "api-client"
+    },
+    {
+      "key": "MarketplaceReviewsController_reviewTheme",
+      "method": "POST",
+      "path": "/themes/{slug}/reviews",
+      "sdk": "marketplace.reviewTheme",
+      "response": "api-client"
+    },
+    {
+      "key": "MarketplaceReviewsController_themeReviewEligibility",
+      "method": "GET",
+      "path": "/themes/{slug}/reviews/eligibility",
+      "sdk": "marketplace.getThemeReviewEligibility",
+      "response": "api-client"
+    },
+    {
+      "key": "MediaController_crop",
+      "method": "POST",
+      "path": "/sites/{siteId}/media/{mediaId}/crop",
+      "sdk": "media.crop",
+      "response": "override"
+    },
+    {
+      "key": "MediaController_grant",
+      "method": "GET",
+      "path": "/sites/{siteId}/media/grant",
+      "sdk": "media.getGrant",
+      "response": "api-client"
+    },
+    {
+      "key": "MediaController_list",
+      "method": "GET",
+      "path": "/sites/{siteId}/media",
+      "sdk": "media.iterateMedia",
+      "response": "paginate"
+    },
+    {
+      "key": "MediaController_list",
+      "method": "GET",
+      "path": "/sites/{siteId}/media",
+      "sdk": "media.list",
+      "response": "override"
+    },
+    {
+      "key": "MediaController_remove",
+      "method": "DELETE",
+      "path": "/sites/{siteId}/media/{mediaId}",
+      "sdk": "media.delete",
+      "response": "api-client"
+    },
+    {
+      "key": "MediaController_removeMany",
+      "method": "POST",
+      "path": "/sites/{siteId}/media/bulk-delete",
+      "sdk": "media.deleteMany",
+      "response": "api-client"
+    },
+    {
+      "key": "MediaController_replace",
+      "method": "POST",
+      "path": "/sites/{siteId}/media/{mediaId}/replace",
+      "sdk": "media.replace",
+      "response": "override"
+    },
+    {
+      "key": "MediaController_updateMeta",
+      "method": "PATCH",
+      "path": "/sites/{siteId}/media/{mediaId}",
+      "sdk": "media.updateMeta",
+      "response": "override"
+    },
+    {
+      "key": "MediaController_upload",
+      "method": "POST",
+      "path": "/sites/{siteId}/media",
+      "sdk": "media.upload",
+      "response": "override"
+    },
+    {
+      "key": "MediaController_uploadFont",
+      "method": "POST",
+      "path": "/sites/{siteId}/media/fonts",
+      "sdk": "media.uploadFont",
+      "response": "api-client"
+    },
+    {
+      "key": "MediaController_usage",
+      "method": "GET",
+      "path": "/sites/{siteId}/media/usage",
+      "sdk": "media.getUsage",
+      "response": "api-client"
+    },
+    {
+      "key": "MessagingController_audience",
+      "method": "POST",
+      "path": "/sites/{siteId}/messages/broadcasts/audience",
+      "sdk": "messaging.getBroadcastAudience",
+      "response": "api-client"
+    },
+    {
+      "key": "MessagingController_broadcasts",
+      "method": "GET",
+      "path": "/sites/{siteId}/messages/broadcasts",
+      "sdk": "messaging.iterateBroadcasts",
+      "response": "paginate"
+    },
+    {
+      "key": "MessagingController_broadcasts",
+      "method": "GET",
+      "path": "/sites/{siteId}/messages/broadcasts",
+      "sdk": "messaging.listBroadcasts",
+      "response": "api-client"
+    },
+    {
+      "key": "MessagingController_inbox",
+      "method": "GET",
+      "path": "/sites/{siteId}/messages/inbox",
+      "sdk": "messaging.iterateInbox",
+      "response": "paginate"
+    },
+    {
+      "key": "MessagingController_inbox",
+      "method": "GET",
+      "path": "/sites/{siteId}/messages/inbox",
+      "sdk": "messaging.listInbox",
+      "response": "api-client"
+    },
+    {
+      "key": "MessagingController_moderate",
+      "method": "POST",
+      "path": "/sites/{siteId}/messages/{messageId}/moderate",
+      "sdk": "messaging.moderateMessage",
+      "response": "api-client"
+    },
+    {
+      "key": "MessagingController_moderationQueue",
+      "method": "GET",
+      "path": "/sites/{siteId}/messages/moderation",
+      "sdk": "messaging.listHeldMessages",
+      "response": "api-client"
+    },
+    {
+      "key": "MessagingController_read",
+      "method": "POST",
+      "path": "/sites/{siteId}/messages/threads/{broadcastId}/{customerId}/read",
+      "sdk": "messaging.markThreadRead",
+      "response": "api-client"
+    },
+    {
+      "key": "MessagingController_reply",
+      "method": "POST",
+      "path": "/sites/{siteId}/messages/threads/{broadcastId}/{customerId}/reply",
+      "sdk": "messaging.replyToMember",
+      "response": "api-client"
+    },
+    {
+      "key": "MessagingController_send",
+      "method": "POST",
+      "path": "/sites/{siteId}/messages/broadcasts",
+      "sdk": "messaging.sendBroadcast",
+      "response": "api-client"
+    },
+    {
+      "key": "NewsletterController_allowance",
+      "method": "GET",
+      "path": "/sites/{siteId}/newsletter/allowance",
+      "sdk": "newsletter.getAllowance",
+      "response": "api-client"
+    },
+    {
+      "key": "NewsletterController_audienceCount",
+      "method": "GET",
+      "path": "/sites/{siteId}/newsletter/audience-count",
+      "sdk": "newsletter.countAudience",
+      "response": "api-client"
+    },
+    {
+      "key": "NewsletterController_campaignAnalytics",
+      "method": "GET",
+      "path": "/sites/{siteId}/newsletter/campaigns/{id}/analytics",
+      "sdk": "newsletter.getCampaignAnalytics",
+      "response": "api-client"
+    },
+    {
+      "key": "NewsletterController_campaigns",
+      "method": "GET",
+      "path": "/sites/{siteId}/newsletter/campaigns",
+      "sdk": "newsletter.listCampaigns",
+      "response": "api-client"
+    },
+    {
+      "key": "NewsletterController_createCampaign",
+      "method": "POST",
+      "path": "/sites/{siteId}/newsletter/campaigns",
+      "sdk": "newsletter.createCampaign",
+      "response": "api-client"
+    },
+    {
+      "key": "NewsletterController_createList",
+      "method": "POST",
+      "path": "/sites/{siteId}/newsletter/lists",
+      "sdk": "newsletter.createSubscriberList",
+      "response": "api-client"
+    },
+    {
+      "key": "NewsletterController_createSegment",
+      "method": "POST",
+      "path": "/sites/{siteId}/newsletter/segments",
+      "sdk": "newsletter.createSubscriberSegment",
+      "response": "api-client"
+    },
+    {
+      "key": "NewsletterController_createTemplate",
+      "method": "POST",
+      "path": "/sites/{siteId}/newsletter/templates",
+      "sdk": "newsletter.saveCampaignTemplate",
+      "response": "api-client"
+    },
+    {
+      "key": "NewsletterController_deleteList",
+      "method": "DELETE",
+      "path": "/sites/{siteId}/newsletter/lists/{id}",
+      "sdk": "newsletter.deleteSubscriberList",
+      "response": "api-client"
+    },
+    {
+      "key": "NewsletterController_deleteSegment",
+      "method": "DELETE",
+      "path": "/sites/{siteId}/newsletter/segments/{id}",
+      "sdk": "newsletter.deleteSubscriberSegment",
+      "response": "api-client"
+    },
+    {
+      "key": "NewsletterController_deleteTemplate",
+      "method": "DELETE",
+      "path": "/sites/{siteId}/newsletter/templates/{id}",
+      "sdk": "newsletter.deleteCampaignTemplate",
+      "response": "api-client"
+    },
+    {
+      "key": "NewsletterController_exportSubscribers",
+      "method": "GET",
+      "path": "/sites/{siteId}/newsletter/export.csv",
+      "sdk": "newsletter.exportSubscribers",
+      "response": "csv"
+    },
+    {
+      "key": "NewsletterController_importSubscribers",
+      "method": "POST",
+      "path": "/sites/{siteId}/newsletter/import",
+      "sdk": "newsletter.importSubscribers",
+      "response": "api-client"
+    },
+    {
+      "key": "NewsletterController_importSubscribersFile",
+      "method": "POST",
+      "path": "/sites/{siteId}/newsletter/import/file",
+      "sdk": "newsletter.importSubscribersFile",
+      "response": "api-client"
+    },
+    {
+      "key": "NewsletterController_lists",
+      "method": "GET",
+      "path": "/sites/{siteId}/newsletter/lists",
+      "sdk": "newsletter.listSubscriberLists",
+      "response": "api-client"
+    },
+    {
+      "key": "NewsletterController_previewCampaign",
+      "method": "POST",
+      "path": "/sites/{siteId}/newsletter/preview",
+      "sdk": "newsletter.previewCampaign",
+      "response": "api-client"
+    },
+    {
+      "key": "NewsletterController_removeSubscriber",
+      "method": "DELETE",
+      "path": "/sites/{siteId}/newsletter/subscribers/{id}",
+      "sdk": "newsletter.removeSubscriber",
+      "response": "api-client"
+    },
+    {
+      "key": "NewsletterController_renameList",
+      "method": "PUT",
+      "path": "/sites/{siteId}/newsletter/lists/{id}",
+      "sdk": "newsletter.renameSubscriberList",
+      "response": "api-client"
+    },
+    {
+      "key": "NewsletterController_scheduleCampaign",
+      "method": "POST",
+      "path": "/sites/{siteId}/newsletter/campaigns/{id}/schedule",
+      "sdk": "newsletter.scheduleCampaign",
+      "response": "api-client"
+    },
+    {
+      "key": "NewsletterController_segments",
+      "method": "GET",
+      "path": "/sites/{siteId}/newsletter/segments",
+      "sdk": "newsletter.listSegments",
+      "response": "api-client"
+    },
+    {
+      "key": "NewsletterController_sendCampaign",
+      "method": "POST",
+      "path": "/sites/{siteId}/newsletter/campaigns/{id}/send",
+      "sdk": "newsletter.sendCampaign",
+      "response": "api-client"
+    },
+    {
+      "key": "NewsletterController_setSubscriberLists",
+      "method": "PUT",
+      "path": "/sites/{siteId}/newsletter/subscribers/{id}/lists",
+      "sdk": "newsletter.setSubscriberLists",
+      "response": "api-client"
+    },
+    {
+      "key": "NewsletterController_setSubscriberTags",
+      "method": "PATCH",
+      "path": "/sites/{siteId}/newsletter/subscribers/{id}/tags",
+      "sdk": "newsletter.setSubscriberTags",
+      "response": "api-client"
+    },
+    {
+      "key": "NewsletterController_subscriberLists",
+      "method": "GET",
+      "path": "/sites/{siteId}/newsletter/subscribers/{id}/lists",
+      "sdk": "newsletter.listSubscriberMemberships",
+      "response": "api-client"
+    },
+    {
+      "key": "NewsletterController_subscribers",
+      "method": "GET",
+      "path": "/sites/{siteId}/newsletter/subscribers",
+      "sdk": "newsletter.iterateSubscribers",
+      "response": "paginate"
+    },
+    {
+      "key": "NewsletterController_subscribers",
+      "method": "GET",
+      "path": "/sites/{siteId}/newsletter/subscribers",
+      "sdk": "newsletter.listSubscribers",
+      "response": "api-client"
+    },
+    {
+      "key": "NewsletterController_templates",
+      "method": "GET",
+      "path": "/sites/{siteId}/newsletter/templates",
+      "sdk": "newsletter.listTemplates",
+      "response": "api-client"
+    },
+    {
+      "key": "NewsletterController_testSendCampaign",
+      "method": "POST",
+      "path": "/sites/{siteId}/newsletter/campaigns/{id}/test",
+      "sdk": "newsletter.testSendCampaign",
+      "response": "api-client"
+    },
+    {
+      "key": "NewsletterController_unscheduleCampaign",
+      "method": "POST",
+      "path": "/sites/{siteId}/newsletter/campaigns/{id}/unschedule",
+      "sdk": "newsletter.unscheduleCampaign",
+      "response": "api-client"
+    },
+    {
+      "key": "NewsletterController_updateCampaign",
+      "method": "PUT",
+      "path": "/sites/{siteId}/newsletter/campaigns/{id}",
+      "sdk": "newsletter.updateCampaign",
+      "response": "api-client"
+    },
+    {
+      "key": "NewsletterController_updateSegment",
+      "method": "PUT",
+      "path": "/sites/{siteId}/newsletter/segments/{id}",
+      "sdk": "newsletter.updateSubscriberSegment",
+      "response": "api-client"
+    },
+    {
+      "key": "OrganizationsController_get",
+      "method": "GET",
+      "path": "/organizations/{orgId}",
+      "sdk": "organizations.getOrganization",
+      "response": "api-client"
+    },
+    {
+      "key": "OrganizationsController_list",
+      "method": "GET",
+      "path": "/organizations",
+      "sdk": "organizations.listOrganizations",
+      "response": "api-client"
+    },
+    {
+      "key": "OrganizationsController_members",
+      "method": "GET",
+      "path": "/organizations/{orgId}/members",
+      "sdk": "organizations.listMembers",
+      "response": "override"
+    },
+    {
+      "key": "CommerceAvailabilityController_forSite",
+      "method": "GET",
+      "path": "/sites/{siteId}/commerce-availability",
+      "sdk": "platform.getCommerceAvailability",
+      "response": "api-client"
+    },
+    {
+      "key": "DomainRegistrationController_status",
+      "method": "GET",
+      "path": "/platform/domain-registration",
+      "sdk": "platform.getDomainRegistrationStatus",
+      "response": "api-client"
+    },
+    {
+      "key": "PluginsController_analyze",
+      "method": "POST",
+      "path": "/plugins/bundles/analyze",
+      "sdk": "plugins.analyzeBundle",
+      "response": "api-client"
+    },
+    {
+      "key": "PluginsController_install",
+      "method": "POST",
+      "path": "/sites/{siteId}/plugins/install",
+      "sdk": "plugins.installPlugin",
+      "response": "api-client"
+    },
+    {
+      "key": "PluginsController_mine",
+      "method": "GET",
+      "path": "/plugins/mine",
+      "sdk": "plugins.listMySubmissions",
+      "response": "api-client"
+    },
+    {
+      "key": "PluginsController_signingKey",
+      "method": "GET",
+      "path": "/plugins/signing-key",
+      "sdk": "plugins.getSigningKey",
+      "response": "override"
+    },
+    {
+      "key": "PluginsController_submit",
+      "method": "POST",
+      "path": "/plugins/bundles/submit",
+      "sdk": "plugins.submitBundle",
+      "response": "api-client"
+    },
+    {
+      "key": "PluginsController_updateListing",
+      "method": "PATCH",
+      "path": "/plugins/{pluginId}/listing",
+      "sdk": "plugins.updateListing",
+      "response": "api-client"
+    },
+    {
+      "key": "PluginsController_updatePlugin",
+      "method": "POST",
+      "path": "/sites/{siteId}/plugins/{pluginId}/update",
+      "sdk": "plugins.updateSitePlugin",
+      "response": "api-client"
+    },
+    {
+      "key": "PluginsController_updates",
+      "method": "GET",
+      "path": "/sites/{siteId}/plugins/updates",
+      "sdk": "plugins.listSitePluginUpdates",
+      "response": "api-client"
+    },
+    {
+      "key": "PortabilityController_apply",
+      "method": "POST",
+      "path": "/sites/{siteId}/import/apply",
+      "sdk": "portability.importApply",
+      "response": "api-client"
+    },
+    {
+      "key": "PortabilityController_crawlApply",
+      "method": "POST",
+      "path": "/sites/{siteId}/import/crawl/apply",
+      "sdk": "portability.importCrawlApply",
+      "response": "api-client"
+    },
+    {
+      "key": "PortabilityController_crawlDryRun",
+      "method": "POST",
+      "path": "/sites/{siteId}/import/crawl/dry-run",
+      "sdk": "portability.importCrawlDryRun",
+      "response": "api-client"
+    },
+    {
+      "key": "PortabilityController_dryRun",
+      "method": "POST",
+      "path": "/sites/{siteId}/import/dry-run",
+      "sdk": "portability.importDryRun",
+      "response": "api-client"
+    },
+    {
+      "key": "PortabilityController_exportZip",
+      "method": "GET",
+      "path": "/sites/{siteId}/export",
+      "sdk": "portability.exportZip",
+      "response": "override"
+    },
+    {
+      "key": "SeoHealthController_overview",
+      "method": "GET",
+      "path": "/sites/{siteId}/seo-health",
+      "sdk": "seoHealth.getOverview",
+      "response": "api-client"
+    },
+    {
+      "key": "SeoHealthController_run",
+      "method": "POST",
+      "path": "/sites/{siteId}/seo-health/run",
+      "sdk": "seoHealth.runCheck",
+      "response": "api-client"
+    },
+    {
+      "key": "SitesController_applyTemplate",
+      "method": "POST",
+      "path": "/sites/{siteId}/template",
+      "sdk": "sites.applyTemplate",
+      "response": "api-client"
+    },
+    {
+      "key": "SitesController_auditLog",
+      "method": "GET",
+      "path": "/sites/{siteId}/audit-log",
+      "sdk": "sites.iterateAuditLog",
+      "response": "paginate"
+    },
+    {
+      "key": "SitesController_auditLog",
+      "method": "GET",
+      "path": "/sites/{siteId}/audit-log",
+      "sdk": "sites.listAuditLog",
+      "response": "api-client"
+    },
+    {
+      "key": "SitesController_cancelSchedulePublish",
+      "method": "DELETE",
+      "path": "/sites/{siteId}/schedule-publish",
+      "sdk": "sites.cancelSchedulePublish",
+      "response": "api-client"
+    },
+    {
+      "key": "SitesController_clone",
+      "method": "POST",
+      "path": "/sites/{siteId}/clone",
+      "sdk": "sites.cloneSite",
+      "response": "api-client"
+    },
+    {
+      "key": "SitesController_clonePreflight",
+      "method": "GET",
+      "path": "/sites/{siteId}/clone/preflight",
+      "sdk": "sites.clonePreflight",
+      "response": "api-client"
+    },
+    {
+      "key": "SitesController_contactMessages",
+      "method": "GET",
+      "path": "/sites/{siteId}/contact-messages",
+      "sdk": "sites.iterateContactMessages",
+      "response": "paginate"
+    },
+    {
+      "key": "SitesController_contactMessages",
+      "method": "GET",
+      "path": "/sites/{siteId}/contact-messages",
+      "sdk": "sites.listContactMessages",
+      "response": "api-client"
+    },
+    {
+      "key": "SitesController_create",
+      "method": "POST",
+      "path": "/sites",
+      "sdk": "sites.createSite",
+      "response": "api-client"
+    },
+    {
+      "key": "SitesController_createStaging",
+      "method": "POST",
+      "path": "/sites/{siteId}/staging",
+      "sdk": "sites.createStaging",
+      "response": "api-client"
+    },
+    {
+      "key": "SitesController_deleteFormSubmission",
+      "method": "DELETE",
+      "path": "/sites/{siteId}/form-submissions/{submissionId}",
+      "sdk": "sites.deleteFormSubmission",
+      "response": "api-client"
+    },
+    {
+      "key": "SitesController_deleteRedirect",
+      "method": "DELETE",
+      "path": "/sites/{siteId}/redirects/{redirectId}",
+      "sdk": "sites.deleteRedirect",
+      "response": "api-client"
+    },
+    {
+      "key": "SitesController_diffRevision",
+      "method": "GET",
+      "path": "/sites/{siteId}/revisions/{revisionId}/diff",
+      "sdk": "sites.diffRevision",
+      "response": "api-client"
+    },
+    {
+      "key": "SitesController_exportFormSubmissions",
+      "method": "GET",
+      "path": "/sites/{siteId}/form-submissions/export.csv",
+      "sdk": "sites.exportFormSubmissions",
+      "response": "csv"
+    },
+    {
+      "key": "SitesController_formSubmission",
+      "method": "GET",
+      "path": "/sites/{siteId}/form-submissions/{submissionId}",
+      "sdk": "sites.getFormSubmission",
+      "response": "api-client"
+    },
+    {
+      "key": "SitesController_formSubmissionForms",
+      "method": "GET",
+      "path": "/sites/{siteId}/form-submissions/forms",
+      "sdk": "sites.listFormSubmissionForms",
+      "response": "api-client"
+    },
+    {
+      "key": "SitesController_formSubmissions",
+      "method": "GET",
+      "path": "/sites/{siteId}/form-submissions",
+      "sdk": "sites.iterateFormSubmissions",
+      "response": "paginate"
+    },
+    {
+      "key": "SitesController_formSubmissions",
+      "method": "GET",
+      "path": "/sites/{siteId}/form-submissions",
+      "sdk": "sites.listFormSubmissions",
+      "response": "override"
+    },
+    {
+      "key": "SitesController_get",
+      "method": "GET",
+      "path": "/sites/{siteId}",
+      "sdk": "sites.getSite",
+      "response": "api-client"
+    },
+    {
+      "key": "SitesController_getAccess",
+      "method": "GET",
+      "path": "/sites/{siteId}/access",
+      "sdk": "sites.getSiteAccess",
+      "response": "api-client"
+    },
+    {
+      "key": "SitesController_getCaptchaSecret",
+      "method": "GET",
+      "path": "/sites/{siteId}/captcha-secret",
+      "sdk": "sites.getSiteCaptchaSecret",
+      "response": "api-client"
+    },
+    {
+      "key": "SitesController_getDraft",
+      "method": "GET",
+      "path": "/sites/{siteId}/draft",
+      "sdk": "sites.getDraft",
+      "response": "api-client",
+      "untyped": true
+    },
+    {
+      "key": "SitesController_getDraftVersion",
+      "method": "GET",
+      "path": "/sites/{siteId}/draft/version",
+      "sdk": "sites.getDraftVersion",
+      "response": "api-client"
+    },
+    {
+      "key": "SitesController_getMaintenance",
+      "method": "GET",
+      "path": "/sites/{siteId}/maintenance",
+      "sdk": "sites.getMaintenance",
+      "response": "api-client"
+    },
+    {
+      "key": "SitesController_getStaging",
+      "method": "GET",
+      "path": "/sites/{siteId}/staging",
+      "sdk": "sites.getStaging",
+      "response": "api-client"
+    },
+    {
+      "key": "SitesController_list",
+      "method": "GET",
+      "path": "/sites",
+      "sdk": "sites.listSites",
+      "response": "api-client"
+    },
+    {
+      "key": "SitesController_listMembershipTiers",
+      "method": "GET",
+      "path": "/sites/{siteId}/membership-tiers",
+      "sdk": "sites.listMembershipTiers",
+      "response": "api-client"
+    },
+    {
+      "key": "SitesController_listPageAccess",
+      "method": "GET",
+      "path": "/sites/{siteId}/page-access",
+      "sdk": "sites.listPageAccess",
+      "response": "api-client"
+    },
+    {
+      "key": "SitesController_listRedirects",
+      "method": "GET",
+      "path": "/sites/{siteId}/redirects",
+      "sdk": "sites.listRedirects",
+      "response": "override"
+    },
+    {
+      "key": "SitesController_outgoingTransfer",
+      "method": "GET",
+      "path": "/sites/{siteId}/transfer",
+      "sdk": "sites.getOutgoingTransfer",
+      "response": "api-client"
+    },
+    {
+      "key": "SitesController_preview",
+      "method": "GET",
+      "path": "/sites/{siteId}/preview/{slug}",
+      "sdk": "sites.getPreview",
+      "response": "override"
+    },
+    {
+      "key": "SitesController_publishSite",
+      "method": "POST",
+      "path": "/sites/{siteId}/publish",
+      "sdk": "sites.publish",
+      "response": "api-client"
+    },
+    {
+      "key": "SitesController_revisions",
+      "method": "GET",
+      "path": "/sites/{siteId}/revisions",
+      "sdk": "sites.listRevisions",
+      "response": "api-client"
+    },
+    {
+      "key": "SitesController_revokeStaging",
+      "method": "DELETE",
+      "path": "/sites/{siteId}/staging",
+      "sdk": "sites.revokeStaging",
+      "response": "api-client"
+    },
+    {
+      "key": "SitesController_rollback",
+      "method": "POST",
+      "path": "/sites/{siteId}/revisions/rollback",
+      "sdk": "sites.rollback",
+      "response": "api-client",
+      "untyped": true
+    },
+    {
+      "key": "SitesController_saveDraft",
+      "method": "PUT",
+      "path": "/sites/{siteId}/draft",
+      "sdk": "sites.saveDraft",
+      "response": "api-client"
+    },
+    {
+      "key": "SitesController_schedulePublish",
+      "method": "POST",
+      "path": "/sites/{siteId}/schedule-publish",
+      "sdk": "sites.schedulePublish",
+      "response": "api-client"
+    },
+    {
+      "key": "SitesController_setAccess",
+      "method": "PUT",
+      "path": "/sites/{siteId}/access",
+      "sdk": "sites.setSiteAccess",
+      "response": "api-client"
+    },
+    {
+      "key": "SitesController_setCaptchaSecret",
+      "method": "PUT",
+      "path": "/sites/{siteId}/captcha-secret",
+      "sdk": "sites.setSiteCaptchaSecret",
+      "response": "api-client"
+    },
+    {
+      "key": "SitesController_setMaintenance",
+      "method": "PUT",
+      "path": "/sites/{siteId}/maintenance",
+      "sdk": "sites.setMaintenance",
+      "response": "api-client"
+    },
+    {
+      "key": "SitesController_setPageAccess",
+      "method": "PUT",
+      "path": "/sites/{siteId}/pages/{pageId}/access",
+      "sdk": "sites.setPageAccess",
+      "response": "api-client"
+    },
+    {
+      "key": "SitesController_updateSettings",
+      "method": "PUT",
+      "path": "/sites/{siteId}/settings",
+      "sdk": "sites.updateSettings",
+      "response": "api-client",
+      "untyped": true
+    },
+    {
+      "key": "SitesController_upsertRedirect",
+      "method": "POST",
+      "path": "/sites/{siteId}/redirects",
+      "sdk": "sites.upsertRedirect",
+      "response": "override"
+    },
+    {
+      "key": "SitesController_usage",
+      "method": "GET",
+      "path": "/sites/{siteId}/usage",
+      "sdk": "sites.getUsage",
+      "response": "api-client"
+    },
+    {
+      "key": "SiteTransfersController_incoming",
+      "method": "GET",
+      "path": "/site-transfers",
+      "sdk": "sites.listIncomingTransfers",
+      "response": "api-client"
+    },
+    {
+      "key": "StockController_importPhoto",
+      "method": "POST",
+      "path": "/sites/{siteId}/stock/{stockId}/import",
+      "sdk": "stock.importPhoto",
+      "response": "override"
+    },
+    {
+      "key": "StockController_search",
+      "method": "GET",
+      "path": "/stock/photos",
+      "sdk": "stock.iteratePhotos",
+      "response": "paginate"
+    },
+    {
+      "key": "StockController_search",
+      "method": "GET",
+      "path": "/stock/photos",
+      "sdk": "stock.searchPhotos",
+      "response": "api-client"
+    },
+    {
+      "key": "SupportController_addMessage",
+      "method": "POST",
+      "path": "/support/tickets/{id}/messages",
+      "sdk": "support.replyToTicket",
+      "response": "api-client"
+    },
+    {
+      "key": "SupportController_closeTicket",
+      "method": "POST",
+      "path": "/support/tickets/{id}/close",
+      "sdk": "support.closeTicket",
+      "response": "api-client"
+    },
+    {
+      "key": "SupportController_createTicket",
+      "method": "POST",
+      "path": "/support/tickets",
+      "sdk": "support.createTicket",
+      "response": "api-client"
+    },
+    {
+      "key": "SupportController_getTicket",
+      "method": "GET",
+      "path": "/support/tickets/{id}",
+      "sdk": "support.getSupportTicket",
+      "response": "api-client"
+    },
+    {
+      "key": "SupportController_listTickets",
+      "method": "GET",
+      "path": "/support/tickets",
+      "sdk": "support.listSupportTickets",
+      "response": "api-client"
+    },
+    {
+      "key": "SupportController_submitFeatureRequest",
+      "method": "POST",
+      "path": "/support/feature-requests",
+      "sdk": "support.submitFeatureRequest",
+      "response": "api-client"
+    },
+    {
+      "key": "SupportController_ticketFile",
+      "method": "GET",
+      "path": "/support/files/{fileId}/{filename}",
+      "sdk": "support.getTicketFile",
+      "response": "override"
+    },
+    {
+      "key": "SupportController_uploadScreenshot",
+      "method": "POST",
+      "path": "/support/screenshots",
+      "sdk": "support.uploadSupportScreenshot",
+      "response": "api-client"
+    },
+    {
+      "key": "ThemesController_apply",
+      "method": "POST",
+      "path": "/sites/{siteId}/themes/apply",
+      "sdk": "themes.applyTheme",
+      "response": "api-client"
+    },
+    {
+      "key": "ThemesController_exportCurrentTheme",
+      "method": "GET",
+      "path": "/sites/{siteId}/themes/export",
+      "sdk": "themes.exportCurrentTheme",
+      "response": "api-client"
+    },
+    {
+      "key": "ThemesController_extractFromUrl",
+      "method": "POST",
+      "path": "/sites/{siteId}/themes/extract-from-url",
+      "sdk": "themes.extractFromUrl",
+      "response": "api-client"
+    },
+    {
+      "key": "ThemesController_mine",
+      "method": "GET",
+      "path": "/themes/mine",
+      "sdk": "themes.listMySubmissions",
+      "response": "api-client"
+    },
+    {
+      "key": "ThemesController_submit",
+      "method": "POST",
+      "path": "/themes/submit",
+      "sdk": "themes.submitTheme",
+      "response": "api-client"
+    },
+    {
+      "key": "ThemesController_submitPackage",
+      "method": "POST",
+      "path": "/themes/submit-package",
+      "sdk": "themes.submitPackage",
+      "response": "api-client"
+    },
+    {
+      "key": "ThemesController_updateListing",
+      "method": "PATCH",
+      "path": "/themes/{slug}/listing",
+      "sdk": "themes.updateListing",
+      "response": "api-client"
+    },
+    {
+      "key": "ThemesController_uploadCustom",
+      "method": "POST",
+      "path": "/sites/{siteId}/themes/upload",
+      "sdk": "themes.uploadCustomTheme",
+      "response": "api-client"
+    },
+    {
+      "key": "WebhooksController_create",
+      "method": "POST",
+      "path": "/sites/{siteId}/webhooks",
+      "sdk": "webhooks.createWebhook",
+      "response": "api-client"
+    },
+    {
+      "key": "WebhooksController_deliveries",
+      "method": "GET",
+      "path": "/sites/{siteId}/webhooks/deliveries",
+      "sdk": "webhooks.listDeliveries",
+      "response": "api-client"
+    },
+    {
+      "key": "WebhooksController_events",
+      "method": "GET",
+      "path": "/sites/{siteId}/webhooks/events",
+      "sdk": "webhooks.listEvents",
+      "response": "api-client"
+    },
+    {
+      "key": "WebhooksController_list",
+      "method": "GET",
+      "path": "/sites/{siteId}/webhooks",
+      "sdk": "webhooks.listWebhooks",
+      "response": "api-client"
+    },
+    {
+      "key": "WebhooksController_remove",
+      "method": "DELETE",
+      "path": "/sites/{siteId}/webhooks/{id}",
+      "sdk": "webhooks.deleteWebhook",
+      "response": "api-client"
+    },
+    {
+      "key": "WebhooksController_rotateSecret",
+      "method": "POST",
+      "path": "/sites/{siteId}/webhooks/{id}/rotate-secret",
+      "sdk": "webhooks.rotateWebhookSecret",
+      "response": "api-client"
+    },
+    {
+      "key": "WebhooksController_test",
+      "method": "POST",
+      "path": "/sites/{siteId}/webhooks/{id}/test",
+      "sdk": "webhooks.testWebhook",
+      "response": "api-client"
+    },
+    {
+      "key": "WebhooksController_update",
+      "method": "PATCH",
+      "path": "/sites/{siteId}/webhooks/{id}",
+      "sdk": "webhooks.updateWebhook",
+      "response": "api-client"
+    },
+    {
+      "key": "WishlistController_report",
+      "method": "GET",
+      "path": "/sites/{siteId}/wishlist/report",
+      "sdk": "wishlist.getReport",
+      "response": "api-client"
+    },
+    {
+      "key": "WishlistController_reportCsv",
+      "method": "GET",
+      "path": "/sites/{siteId}/wishlist/report.csv",
+      "sdk": "wishlist.exportReport",
+      "response": "csv"
+    }
+  ]
+}

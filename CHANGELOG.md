@@ -1,5 +1,21 @@
 # Changelog
 
+## 0.3.0 (2026-12-10)
+
+Plugin playground support.
+
+- New `luoda plugin dev [folder|zip] [--watch]` checks a plugin, uploads it to your playground on plugins.luodastudio.com and prints a link that opens the newest build. With `--watch` it uploads again on each change and deletes the build it replaced. It needs a token with write access in `LUODA_TOKEN`.
+- New client methods for playground builds: list, upload, get and delete builds, plus frame and preview links.
+
+### Added
+
+- `plugins.playgroundFrame` (POST /plugins/playground/builds/{buildId}/frames)
+- `plugins.getPlaygroundBuild` (GET /plugins/playground/builds/{buildId})
+- `plugins.listPlaygroundBuilds` (GET /plugins/playground/builds)
+- `plugins.playgroundPreview` (POST /plugins/playground/builds/{buildId}/previews)
+- `plugins.deletePlaygroundBuild` (DELETE /plugins/playground/builds/{buildId})
+- `plugins.uploadPlaygroundBuild` (POST /plugins/playground/builds)
+
 ## 0.2.0 (2026-12-10)
 
 Security fixes from the 9 December audit.

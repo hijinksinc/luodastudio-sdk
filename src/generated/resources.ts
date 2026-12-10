@@ -121,10 +121,13 @@ import type {
   NewsletterUpdateCampaignBody,
   NewsletterUpdateSegmentBody,
   PluginsAnalyzeBody,
+  PluginsFrameBody,
   PluginsInstallBody,
+  PluginsPreviewBody,
   PluginsSubmitBody,
   PluginsUpdateListingBody,
   PluginsUpdatePluginBody,
+  PluginsUploadBody,
   PortabilityApplyBody,
   PortabilityCrawlApplyBody,
   PortabilityCrawlDryRunBody,
@@ -273,6 +276,8 @@ import type {
   PlanTier,
   PluginBundleAnalysis,
   PluginCatalogEntry,
+  PluginPlaygroundBuild,
+  PluginPlaygroundFrame,
   Poll,
   PortabilityPersonalCounts,
   PortabilityPersonalImport,
@@ -378,7 +383,7 @@ export function resources(t: Transport) {
      * `GET /account/me`
      * @see https://developer.luodastudio.com/api/reference#AccountController_me
      */
-    getMe: async (options?: RequestOptions): Promise<{ id: string; email: string; name: string; emailVerified: boolean; twoFactorEnabled: boolean; recoveryCodesRemaining: number; onboardingStatus?: "pending" | "completed"; passwordless?: boolean; pendingEmail?: string | null; siteCreationClosed?: string | null }> =>
+    getMe: async (options?: RequestOptions): Promise<{ id: string; email: string; name: string; emailVerified: boolean; twoFactorEnabled: boolean; recoveryCodesRemaining: number; onboardingStatus?: "pending" | "completed"; passwordless?: boolean; pendingEmail?: string | null }> =>
       t.send({ method: "GET", path: `/account/me`, options }),
   },
   analytics: {
@@ -5252,6 +5257,81 @@ export function resources(t: Transport) {
       t.send({ method: "GET", path: `/platform/domain-registration`, options }),
   },
   plugins: {
+    /**
+     * Get a playground frame link
+     *
+     * Returns a link, good for 10 minutes, that runs a block or widget's script from your build on luodasandbox.com. Send the type in the body.
+     *
+     * Token scope: write.
+     * Rate limit: 120 requests per minute per user.
+     *
+     * `POST /plugins/playground/builds/{buildId}/frames`
+     * @see https://developer.luodastudio.com/api/reference#PluginPlaygroundController_frame
+     */
+    playgroundFrame: async (buildId: string, body: PluginsFrameBody, options?: RequestOptions): Promise<PluginPlaygroundFrame> =>
+      t.send({ method: "POST", path: `/plugins/playground/builds/${seg(buildId)}/frames`, body, options }),
+    /**
+     * Get a playground build
+     *
+     * Returns one of your playground builds with its check findings and the blocks and widgets it adds.
+     *
+     * Token scope: read.
+     *
+     * `GET /plugins/playground/builds/{buildId}`
+     * @see https://developer.luodastudio.com/api/reference#PluginPlaygroundController_get
+     */
+    getPlaygroundBuild: async (buildId: string, options?: RequestOptions): Promise<PluginPlaygroundBuild> =>
+      t.send({ method: "GET", path: `/plugins/playground/builds/${seg(buildId)}`, options }),
+    /**
+     * List your playground builds
+     *
+     * Lists the plugin builds you uploaded to the playground that haven't expired. The playground isn't open yet, so this answers 404 for now.
+     *
+     * Token scope: read.
+     *
+     * `GET /plugins/playground/builds`
+     * @see https://developer.luodastudio.com/api/reference#PluginPlaygroundController_list
+     */
+    listPlaygroundBuilds: async (options?: RequestOptions): Promise<PluginPlaygroundBuild[]> =>
+      t.send({ method: "GET", path: `/plugins/playground/builds`, options }),
+    /**
+     * Get a playground preview link
+     *
+     * Returns a link, good for 10 minutes, to a sample page on luodasandbox.com that shows a block or widget from your build with the settings you send. Send the type, an optional theme slug and the props in the body.
+     *
+     * Token scope: write.
+     * Rate limit: 120 requests per minute per user.
+     *
+     * `POST /plugins/playground/builds/{buildId}/previews`
+     * @see https://developer.luodastudio.com/api/reference#PluginPlaygroundController_preview
+     */
+    playgroundPreview: async (buildId: string, body: PluginsPreviewBody, options?: RequestOptions): Promise<PluginPlaygroundFrame> =>
+      t.send({ method: "POST", path: `/plugins/playground/builds/${seg(buildId)}/previews`, body, options }),
+    /**
+     * Delete a playground build
+     *
+     * Deletes one of your playground builds before it expires.
+     *
+     * Token scope: write.
+     *
+     * `DELETE /plugins/playground/builds/{buildId}`
+     * @see https://developer.luodastudio.com/api/reference#PluginPlaygroundController_remove
+     */
+    deletePlaygroundBuild: async (buildId: string, options?: RequestOptions): Promise<{ deleted: true }> =>
+      t.send({ method: "DELETE", path: `/plugins/playground/builds/${seg(buildId)}`, options }),
+    /**
+     * Upload a playground build
+     *
+     * Runs the submission checks on a plugin zip, in a multipart field named file, and keeps it for 7 days so you can try it before review. Needs a verified email.
+     *
+     * Token scope: write.
+     * Rate limit: 20 requests per hour per user.
+     *
+     * `POST /plugins/playground/builds`
+     * @see https://developer.luodastudio.com/api/reference#PluginPlaygroundController_upload
+     */
+    uploadPlaygroundBuild: async (body: PluginsUploadBody | FormData, options?: RequestOptions): Promise<PluginPlaygroundBuild> =>
+      t.send({ method: "POST", path: `/plugins/playground/builds`, multipart: body, options }),
     /**
      * Check a plugin bundle
      *

@@ -1778,6 +1778,23 @@ export interface NewsletterUpdateSegmentBody {
   rules: object;
 }
 
+export interface PluginsFrameBody {
+  /** at most 80 characters; at least 1 character */
+  type: string;
+}
+
+export interface PluginsPreviewBody {
+  /** at most 80 characters; at least 1 character */
+  type: string;
+  /** at most 80 characters */
+  theme?: string | null;
+  props?: object | null;
+}
+
+export interface PluginsUploadBody {
+  file: Blob;
+}
+
 export interface PluginsAnalyzeBody {
   file: Blob;
 }

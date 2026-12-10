@@ -1,5 +1,5 @@
 {
-  "apiVersion": "a266f59fc358",
+  "apiVersion": "24ad13d9c578",
   "routes": [
     {
       "key": "AccountController_getNotificationPreferences",
@@ -2601,6 +2601,48 @@
       "method": "GET",
       "path": "/platform/domain-registration",
       "sdk": "platform.getDomainRegistrationStatus",
+      "response": "api-client"
+    },
+    {
+      "key": "PluginPlaygroundController_frame",
+      "method": "POST",
+      "path": "/plugins/playground/builds/{buildId}/frames",
+      "sdk": "plugins.playgroundFrame",
+      "response": "api-client"
+    },
+    {
+      "key": "PluginPlaygroundController_get",
+      "method": "GET",
+      "path": "/plugins/playground/builds/{buildId}",
+      "sdk": "plugins.getPlaygroundBuild",
+      "response": "api-client"
+    },
+    {
+      "key": "PluginPlaygroundController_list",
+      "method": "GET",
+      "path": "/plugins/playground/builds",
+      "sdk": "plugins.listPlaygroundBuilds",
+      "response": "api-client"
+    },
+    {
+      "key": "PluginPlaygroundController_preview",
+      "method": "POST",
+      "path": "/plugins/playground/builds/{buildId}/previews",
+      "sdk": "plugins.playgroundPreview",
+      "response": "api-client"
+    },
+    {
+      "key": "PluginPlaygroundController_remove",
+      "method": "DELETE",
+      "path": "/plugins/playground/builds/{buildId}",
+      "sdk": "plugins.deletePlaygroundBuild",
+      "response": "api-client"
+    },
+    {
+      "key": "PluginPlaygroundController_upload",
+      "method": "POST",
+      "path": "/plugins/playground/builds",
+      "sdk": "plugins.uploadPlaygroundBuild",
       "response": "api-client"
     },
     {

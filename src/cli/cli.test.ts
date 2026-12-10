@@ -1,4 +1,4 @@
-import { execFileSync, spawnSync } from "node:child_process";
+import { execFileSync, spawn, spawnSync } from "node:child_process";
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
@@ -205,5 +205,117 @@ describe("luoda command", () => {
     expect(luoda(["widget", "pack"]).code).toBe(2);
     expect(luoda(["plugin", "pack", "--nope"]).code).toBe(2);
     expect(luoda(["--version"]).out.trim()).toMatch(/^\d+\.\d+\.\d+$/);
+  });
+});
+
+interface Seen {
+  method: string;
+  url: string;
+  auth: string | undefined;
+  body: string;
+}
+
+async function fakeApi(handler: (req: Seen, count: number) => { status: number; body: unknown }) {
+  const { createServer } = await import("node:http");
+  const seen: Seen[] = [];
+  const server = createServer((req, res) => {
+    const chunks: Buffer[] = [];
+    req.on("data", (c: Buffer) => chunks.push(c));
+    req.on("end", () => {
+      const entry = { method: req.method ?? "", url: req.url ?? "", auth: req.headers.authorization, body: Buffer.concat(chunks).toString("latin1") };
+      seen.push(entry);
+      const out = handler(entry, seen.length);
+      res.writeHead(out.status, { "content-type": "application/json" });
+      res.end(JSON.stringify(out.body));
+    });
+  });
+  await new Promise<void>((r) => server.listen(0, "127.0.0.1", r));
+  const port = (server.address() as { port: number }).port;
+  return { seen, url: `http://127.0.0.1:${port}/api`, close: () => new Promise<void>((r) => server.close(() => r())) };
+}
+
+function playgroundBuild(id: string) {
+  return { id, pluginId: "acme.hello", name: "Hello", version: "1.0.0", expiresAt: "2026-12-17T10:00:00.000Z" };
+}
+
+function luodaAsync(args: string[], env: Record<string, string>) {
+  const child = spawn(process.execPath, [cli, ...args], { env: { PATH: process.env.PATH ?? "", ...env } });
+  let out = "";
+  child.stdout.on("data", (d: Buffer) => (out += d.toString()));
+  child.stderr.on("data", (d: Buffer) => (out += d.toString()));
+  const done = new Promise<number | null>((r) => child.on("close", (code) => r(code)));
+  const until = async (pattern: RegExp, ms = 10_000) => {
+    const start = Date.now();
+    while (!pattern.test(out)) {
+      if (Date.now() - start > ms) throw new Error(`timed out waiting for ${pattern}: ${out}`);
+      await new Promise((r) => setTimeout(r, 50));
+    }
+  };
+  return { child, done, until, output: () => out };
+}
+
+describe("luoda plugin dev", () => {
+  it("checks the folder, uploads it to the playground and prints the link", async () => {
+    const api = await fakeApi(() => ({ status: 201, body: playgroundBuild("a".repeat(32)) }));
+    const dir = folder("dev-once", { "manifest.json": JSON.stringify(MANIFEST) });
+    const run = luodaAsync(["plugin", "dev", dir], { LUODA_TOKEN: "pat_test", LUODA_API: api.url, LUODA_PLUGINS_URL: "https://plugins.test/" });
+    const code = await run.done;
+    await api.close();
+    expect(code, run.output()).toBe(0);
+    expect(api.seen).toHaveLength(1);
+    expect(api.seen[0]).toMatchObject({ method: "POST", url: "/api/plugins/playground/builds", auth: "Bearer pat_test" });
+    expect(api.seen[0]!.body).toContain('name="file"; filename="acme.hello-1.0.0.zip"');
+    expect(run.output()).toContain("Try it: https://plugins.test/playground?plugin=acme.hello");
+  });
+
+  it("never uploads a folder that fails the checks", async () => {
+    const api = await fakeApi(() => ({ status: 201, body: playgroundBuild("a".repeat(32)) }));
+    const dir = folder("dev-bad", { "manifest.json": JSON.stringify({ ...MANIFEST, version: "one" }) });
+    const run = luodaAsync(["plugin", "dev", dir], { LUODA_TOKEN: "pat_test", LUODA_API: api.url });
+    const code = await run.done;
+    await api.close();
+    expect(code).toBe(1);
+    expect(api.seen).toHaveLength(0);
+  });
+
+  it("says the playground isn't open when the API answers 404", async () => {
+    const api = await fakeApi(() => ({ status: 404, body: { message: "Not Found" } }));
+    const dir = folder("dev-closed", { "manifest.json": JSON.stringify(MANIFEST) });
+    const run = luodaAsync(["plugin", "dev", dir], { LUODA_TOKEN: "pat_test", LUODA_API: api.url });
+    const code = await run.done;
+    await api.close();
+    expect(code).toBe(2);
+    expect(run.output()).toContain("The plugin playground isn't open yet.");
+  });
+
+  it("uploads again on a change and deletes the build it replaced", async () => {
+    const api = await fakeApi((req, n) =>
+      req.method === "DELETE" ? { status: 200, body: { deleted: true } } : { status: 201, body: playgroundBuild(String(n).repeat(32).slice(0, 32)) },
+    );
+    const dir = folder("dev-watch", { "manifest.json": JSON.stringify(MANIFEST) });
+    const run = luodaAsync(["plugin", "dev", dir, "--watch"], { LUODA_TOKEN: "pat_test", LUODA_API: api.url });
+    await run.until(/Watching/);
+    await new Promise((r) => setTimeout(r, 200));
+    writeFileSync(path.join(dir, "manifest.json"), JSON.stringify({ ...MANIFEST, name: "Hello again" }));
+    await run.until(/Change seen[\s\S]*Try it:/);
+    await new Promise((r) => setTimeout(r, 200));
+    run.child.kill("SIGTERM");
+    const code = await run.done;
+    await api.close();
+    expect(code, run.output()).toBe(0);
+    const calls = api.seen.map((s) => `${s.method} ${s.url}`);
+    expect(calls).toEqual([
+      "POST /api/plugins/playground/builds",
+      "POST /api/plugins/playground/builds",
+      `DELETE /api/plugins/playground/builds/${"1".repeat(32)}`,
+    ]);
+  }, 20_000);
+
+  it("refuses --watch on a zip", () => {
+    const zipFile = path.join(work, "watch.zip");
+    writeFileSync(zipFile, writeZip([{ path: "manifest.json", data: Buffer.from(JSON.stringify(MANIFEST)) }]));
+    const res = luoda(["plugin", "dev", zipFile, "--watch"], { LUODA_TOKEN: "pat_test" });
+    expect(res.code).toBe(2);
+    expect(res.out).toContain("--watch takes a folder");
   });
 });

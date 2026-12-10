@@ -2632,6 +2632,32 @@ interface PluginCatalogEntry {
     listing?: MarketplaceListing | null;
     hasPreview?: boolean;
 }
+interface PluginPlaygroundExtension {
+    kind: "module" | "widget";
+    type: string;
+    label: string;
+    description: string | null;
+    settings: Record<string, unknown>;
+    template: unknown;
+    hasScript: boolean;
+}
+interface PluginPlaygroundBuild {
+    id: string;
+    pluginId: string;
+    name: string;
+    version: string;
+    permissions: string[];
+    allowedHosts: string[];
+    bytes: number;
+    createdAt: string;
+    expiresAt: string;
+    analysis: PluginBundleAnalysis;
+    extensions: PluginPlaygroundExtension[];
+}
+interface PluginPlaygroundFrame {
+    url: string;
+    expiresAt: string;
+}
 interface PluginBundleAnalysis {
     ok: boolean;
     findings: Array<{
@@ -3397,4 +3423,4 @@ interface ClonePreflight {
     };
 }
 
-export type { AbandonedCart, AbandonedCartsPage, ApiTokenSummary, AppInstallResult, Automation, AutomationStats, BillingPeriod, BlogAuthor, BlogPost, BlogPostRevision, BlogPostRevisionSummary, BlogSection, Booking, BookingAvailabilityPreview, BookingClass, BookingListPage, BookingPackage, BookingPayments, BookingService, BookingSettings, BookingStaff, BookingTimeOff, BookingWaitlistEntry, Broadcast, BulkPostsResult, BulkProductsResult, CampaignAnalytics, CampaignStarter, CampaignTemplate, ClonePreflight, CmsCollection, CmsCollectionList, CmsItem, CmsItemPage, CmsPreviewData, CmsSaveResult, Collection, CommerceUnits, ConnectPayout, ConnectStatus, ContactMessagesPage, ContactNote, ContactTimelinePage, Coupon, CouponsPage, CourseDetail, CourseList, CourseSettings, CourseStudent, Customer, CustomersPage, DnsRecord, DomainAvailability, DomainInstructions, DomainRegistration, DomainSummary, DonationCampaign, DonationDetail, DonationListPage, DonationSettings, DonationsOverview, DownloadFileMeta, EmailForward, EventCancelPreview, EventCheckInResult, EventDetail, EventDoor, EventDoorTicket, EventOrder, EventPayments, EventSettings, EventView, ExternalCatalogImportResult, FormSubmission, FormSubmissionForm, FormSubmissionsPage, FulfillmentStatus, GiftCard, GrowthSummary, InboxMessage, InboxThread, IncomingSiteTransfer, Invoice, InvoiceSchedule, InvoiceSchedulesPage, InvoiceSettings, InvoicesPage, InvoicingOverview, LoyaltyCustomer, LoyaltyReport, LoyaltySettings, LoyaltySummary, ManagedComment, ManagedCommentsPage, MarketplaceAuthorAnalytics, MarketplaceListing, MyThemeSubmission, NewsletterAllowance, NewsletterCampaign, NewsletterPackInfo, NewsletterSubscribersView, NewsletterUsage, NotificationPreferencesView, Order, OrderDetail, OrderEdit, OrderPage, OrderStatus, OrgMember, OrganizationDetail, OrganizationSummary, OutgoingSiteTransfer, OwnerMemberSubscription, PayLink, PaymentRecord, PlanTier, PluginBundleAnalysis, PluginCatalogEntry, Poll, PortabilityPersonalCounts, PortabilityPersonalImport, PriceTier, Product, ProductImportResult, ProductsPage, PublicMarketplaceReview, Quote, QuotesPage, RealtimeAnalytics, RecurringDonation, RecurringDonationsPage, Refund, RegisteredDomain, RetentionOffer, ReturnRequest, Review, ReviewsPage, SalesSummary, SenderPlanOnTransfer, SendingDomainState, SeoHealthOverview, Shipment, SiteAnalytics, SiteAppEntry, SiteAuditEntry, SiteCommerceAvailability, SiteMembersPage, SiteSummary, StagingStatus, StoreCreditView, StoreFunnel, StoreTaxReadiness, SubscriberImportResult, SubscriberSegment, SubscriptionAnalytics, SubscriptionStatus, ThemeCatalogEntry, ThemeRequiredPlugin, Ticket, TicketThread, Tip, TipsPage, TransferGiftCards, WebhookDelivery, WebhookEndpoint, WishlistDemandReport };
+export type { AbandonedCart, AbandonedCartsPage, ApiTokenSummary, AppInstallResult, Automation, AutomationStats, BillingPeriod, BlogAuthor, BlogPost, BlogPostRevision, BlogPostRevisionSummary, BlogSection, Booking, BookingAvailabilityPreview, BookingClass, BookingListPage, BookingPackage, BookingPayments, BookingService, BookingSettings, BookingStaff, BookingTimeOff, BookingWaitlistEntry, Broadcast, BulkPostsResult, BulkProductsResult, CampaignAnalytics, CampaignStarter, CampaignTemplate, ClonePreflight, CmsCollection, CmsCollectionList, CmsItem, CmsItemPage, CmsPreviewData, CmsSaveResult, Collection, CommerceUnits, ConnectPayout, ConnectStatus, ContactMessagesPage, ContactNote, ContactTimelinePage, Coupon, CouponsPage, CourseDetail, CourseList, CourseSettings, CourseStudent, Customer, CustomersPage, DnsRecord, DomainAvailability, DomainInstructions, DomainRegistration, DomainSummary, DonationCampaign, DonationDetail, DonationListPage, DonationSettings, DonationsOverview, DownloadFileMeta, EmailForward, EventCancelPreview, EventCheckInResult, EventDetail, EventDoor, EventDoorTicket, EventOrder, EventPayments, EventSettings, EventView, ExternalCatalogImportResult, FormSubmission, FormSubmissionForm, FormSubmissionsPage, FulfillmentStatus, GiftCard, GrowthSummary, InboxMessage, InboxThread, IncomingSiteTransfer, Invoice, InvoiceSchedule, InvoiceSchedulesPage, InvoiceSettings, InvoicesPage, InvoicingOverview, LoyaltyCustomer, LoyaltyReport, LoyaltySettings, LoyaltySummary, ManagedComment, ManagedCommentsPage, MarketplaceAuthorAnalytics, MarketplaceListing, MyThemeSubmission, NewsletterAllowance, NewsletterCampaign, NewsletterPackInfo, NewsletterSubscribersView, NewsletterUsage, NotificationPreferencesView, Order, OrderDetail, OrderEdit, OrderPage, OrderStatus, OrgMember, OrganizationDetail, OrganizationSummary, OutgoingSiteTransfer, OwnerMemberSubscription, PayLink, PaymentRecord, PlanTier, PluginBundleAnalysis, PluginCatalogEntry, PluginPlaygroundBuild, PluginPlaygroundFrame, Poll, PortabilityPersonalCounts, PortabilityPersonalImport, PriceTier, Product, ProductImportResult, ProductsPage, PublicMarketplaceReview, Quote, QuotesPage, RealtimeAnalytics, RecurringDonation, RecurringDonationsPage, Refund, RegisteredDomain, RetentionOffer, ReturnRequest, Review, ReviewsPage, SalesSummary, SenderPlanOnTransfer, SendingDomainState, SeoHealthOverview, Shipment, SiteAnalytics, SiteAppEntry, SiteAuditEntry, SiteCommerceAvailability, SiteMembersPage, SiteSummary, StagingStatus, StoreCreditView, StoreFunnel, StoreTaxReadiness, SubscriberImportResult, SubscriberSegment, SubscriptionAnalytics, SubscriptionStatus, ThemeCatalogEntry, ThemeRequiredPlugin, Ticket, TicketThread, Tip, TipsPage, TransferGiftCards, WebhookDelivery, WebhookEndpoint, WishlistDemandReport };

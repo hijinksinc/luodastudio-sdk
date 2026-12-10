@@ -132,13 +132,14 @@ luoda theme pack ./my-theme
 | `luoda plugin pack [dir]` | Zips a plugin folder, leaving out hidden files, and checks the zip |
 | `luoda plugin validate [dir or zip]` | Runs the platform's own plugin checks on your machine |
 | `luoda plugin submit [dir or zip]` | Checks, then submits the plugin for review |
+| `luoda plugin dev [dir or zip]` | Checks, then uploads it to your private plugin playground and prints a link to try it. `--watch` uploads the folder again on each change and deletes the build it replaced |
 | `luoda theme pack [dir]` | Zips a theme folder and checks the zip |
 | `luoda theme validate [dir or zip]` | Checks the files, assets and asset references of a theme package |
 | `luoda theme submit [dir or zip]` | Checks, then submits the theme to the marketplace |
 | `luoda theme upload <siteId> [dir or zip]` | Checks, then uploads it as the site's private theme and applies it to the draft. `--starter-content` adds its starter pages |
 
 `pack` writes `<id>-<version>.zip` next to the folder, or where `--out` says. Add `--json` for output a script
-can read. `submit` and `upload` read a personal access token with write access from `LUODA_TOKEN`. The command
+can read. `submit`, `upload` and `dev` read a personal access token with write access from `LUODA_TOKEN`. The command
 exits with 1 when a check or the API refuses, and with 2 when the command itself is wrong.
 
 `plugin validate` runs the same code as the API's analyze endpoint, so a plugin that passes locally passes

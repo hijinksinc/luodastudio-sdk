@@ -1,6 +1,6 @@
 {
   "name": "@luodastudio/sdk",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "TypeScript client for the luodastudio API.",
   "license": "MIT",
   "homepage": "https://developer.luodastudio.com/api/sdk",

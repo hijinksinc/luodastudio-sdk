@@ -60,7 +60,8 @@ async function pack(kind: Kind, target: string): Promise<Packed> {
   }
   const zip = writeZip(files);
   const result = check(zip);
-  const base = result.name && result.version ? `${result.name}-${result.version}` : path.basename(path.resolve(target));
+  const safe = (s: string) => /^[A-Za-z0-9][A-Za-z0-9._-]*$/.test(s) && !s.includes("..");
+  const base = result.name && result.version && safe(result.name) && safe(result.version) ? `${result.name}-${result.version}` : path.basename(path.resolve(target));
   return { zip, filename: `${base}.zip`, source: target, skipped, result };
 }
 

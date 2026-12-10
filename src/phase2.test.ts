@@ -112,8 +112,15 @@ describe("verifyWebhook", () => {
 
   it("accepts a delivery signed the way the API signs it", async () => {
     const delivery = await verifyWebhook<{ orderId: string }>({ secret, body, headers: headers(), now: sentAt + 10 });
-    expect(delivery).toMatchObject({ id: "evt_1", event: "order.paid", siteId: "site-1", deliveryId: "dlv_1", sentAt });
+    expect(delivery).toMatchObject({ id: "evt_1", event: "order.paid", siteId: "site-1", sentAt });
     expect(delivery.data.orderId).toBe("o1");
+  });
+
+  it("returns only signed fields, so a resend under a new X-Luoda-Delivery has the same id", async () => {
+    const first = await verifyWebhook({ secret, body, headers: headers(), now: sentAt + 10 });
+    const resent = await verifyWebhook({ secret, body, headers: headers({ "X-Luoda-Delivery": "dlv_forged" }), now: sentAt + 20 });
+    expect(Object.keys(resent).sort()).toEqual(["data", "event", "id", "occurredAt", "sentAt", "siteId"]);
+    expect(resent).toEqual(first);
   });
 
   it("accepts a Headers object and a byte body", async () => {

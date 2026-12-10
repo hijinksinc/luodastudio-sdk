@@ -12,7 +12,6 @@ export interface WebhookDelivery<T = Record<string, unknown>> {
   siteId: string;
   occurredAt: string;
   data: T;
-  deliveryId: string | null;
   sentAt: number;
 }
 
@@ -102,7 +101,6 @@ export async function verifyWebhook<T = Record<string, unknown>>(input: VerifyWe
     siteId: String(parsed.siteId),
     occurredAt: String(parsed.occurredAt),
     data: (parsed.data ?? {}) as T,
-    deliveryId: header(input.headers, "x-luoda-delivery"),
     sentAt,
   };
 }

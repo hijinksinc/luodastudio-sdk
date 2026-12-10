@@ -1,5 +1,5 @@
 import { execFileSync, spawnSync } from "node:child_process";
-import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -148,6 +148,24 @@ describe("luoda command", () => {
     expect(res.out).toContain("left out: .DS_Store, .git/");
     const zip = readFileSync(path.join(work, "acme.hello-1.0.0.zip"));
     expect([...readZipEntriesSync(zip).keys()]).toEqual(["manifest.json"]);
+  });
+
+  it("names the zip after the folder when theme.json's slug or version isn't a plain file name", () => {
+    const outside = path.join(work, "escaped-1.0.0.zip");
+    const dir = folder("theme-escape", {
+      "theme.json": JSON.stringify({ slug: "../escaped", name: "Escape", version: "1.0.0" }),
+      "layout.html": "<main></main>",
+    });
+    const res = luoda(["theme", "pack", dir]);
+    expect(res.code, res.out).toBe(0);
+    expect(existsSync(outside)).toBe(false);
+    expect(existsSync(path.join(work, "theme-escape.zip"))).toBe(true);
+    const slash = folder("theme-slash", {
+      "theme.json": JSON.stringify({ slug: "dawn", name: "Dawn", version: "1.0.0/../../x" }),
+      "layout.html": "<main></main>",
+    });
+    expect(luoda(["theme", "pack", slash]).code).toBe(0);
+    expect(existsSync(path.join(work, "theme-slash.zip"))).toBe(true);
   });
 
   it("explains a manifest one folder down instead of zipping it", () => {

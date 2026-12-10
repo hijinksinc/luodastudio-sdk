@@ -1,6 +1,6 @@
 {
   "name": "@luodastudio/sdk",
-  "version": "0.1.1",
+  "version": "0.2.0",
   "description": "TypeScript client for the luodastudio API.",
   "license": "MIT",
   "homepage": "https://developer.luodastudio.com/api/sdk",
@@ -22,7 +22,7 @@
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
   "bin": {
-    "luoda": "./dist/cli.js"
+    "luoda": "dist/cli.js"
   },
   "sideEffects": false,
   "exports": {

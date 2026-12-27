@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.4.0 (2026-12-27)
+
+A security change to deleting DNS records, and app lookup for App store cards.
+
+- **Breaking:** `domains.removeDnsRecord` takes a body before its options: `removeDnsRecord(siteId, id, recordId, body?, options?)`. If you pass request options as the fourth argument, move them to the fifth and pass `undefined` for the body. Deleting an MX record or the mail host's record now needs proof that it's you, sent in the body as `password` or `totpCode`. Other records delete as before, with no body.
+- New `appStore.lookup` reads an app's name, a one-line description and its icon from an App Store or Google Play link.
+
+### Added
+
+- `appStore.lookup` (POST /sites/{siteId}/app-store/lookup)
+
 ## 0.3.0 (2026-12-10)
 
 Plugin playground support.

@@ -1343,6 +1343,7 @@ interface ProductVariant {
 interface PhysicalAttrs {
     sku?: string;
     barcode?: string;
+    brand?: string;
     weightGrams?: number | null;
     dimsMm?: {
         l: number;
@@ -1637,8 +1638,6 @@ interface Order {
     shippedAt: string | null;
     /** Phase 19 — ISO timestamp the buyer accepted the store terms at checkout (null if none). */
     termsAcceptedAt: string | null;
-    /** Phase 19 — unguessable guest order-status token (owner-visible; never on public reads). */
-    statusToken: string;
     gatewayRef: string | null;
     /** Phase 15 — applied coupon code (normalized uppercase), or null when none was used. */
     couponCode: string | null;
@@ -3219,7 +3218,7 @@ interface CampaignAnalytics {
         /** Null means no feedback for this address — not proof it was delivered. */
         outcome: {
             state: "suppressed" | "bounced" | "complained" | "suppressed-since";
-            reason: string;
+            reason: string | null;
         } | null;
     }>;
 }
@@ -3420,6 +3419,13 @@ interface ClonePreflight {
     leftOut?: {
         plugins: CloneLeftOutItem[];
         theme: CloneLeftOutItem | null;
+    };
+    gates?: {
+        pages: number;
+        posts: number;
+        paidPages: number;
+        paidPosts: number;
+        lessonPages: number;
     };
 }
 

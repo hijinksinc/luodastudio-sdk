@@ -48,7 +48,7 @@ function openZip(buf, limits) {
   if (eocd + 22 + buf.readUInt16LE(eocd + 20) !== buf.length) {
     throw new Error("ZIP end-of-central-directory comment does not reach the end of the file");
   }
-  const listed = readCentralDirectory(buf, eocd);
+  const listed = readCentralDirectory(buf, eocd, limits.refuseSecondNames === true);
   if (limits.refuseUnread && listed.length > maxEntries)
     throw new Error(`ZIP holds more than ${maxEntries} entries`);
   const entries = listed.slice(0, maxEntries);
@@ -81,6 +81,8 @@ function acceptEntry(out, entry, data, inflated, totalInflated, maxTotalBytes) {
   const crcUnrecorded = entry.method === 0 && entry.crc === 0 && entry.localCrc === 0;
   if (!crcUnrecorded && crc32(inflated) !== entry.crc)
     throw new Error(`ZIP entry CRC-32 mismatch: ${entry.name}`);
+  if (inflated.byteLength !== entry.size)
+    throw new Error(`ZIP entry size does not match its record: ${entry.name}`);
   const total = totalInflated + inflated.byteLength;
   if (total > maxTotalBytes)
     throw new Error("ZIP total uncompressed size exceeds limit");
@@ -88,44 +90,74 @@ function acceptEntry(out, entry, data, inflated, totalInflated, maxTotalBytes) {
   return total;
 }
 var UNACCOUNTED = "ZIP holds bytes that no central directory entry accounts for";
-function readCentralDirectory(buf, eocd) {
+function assertNoSecondName(extra, name) {
+  for (let i = 0; i < extra.length; i += 4 + extra.readUInt16LE(i + 2)) {
+    if (i + 4 > extra.length || i + 4 + extra.readUInt16LE(i + 2) > extra.length) {
+      throw new Error(`ZIP entry has a malformed extra field: ${name}`);
+    }
+    if (extra.readUInt16LE(i) === 28789)
+      throw new Error(`ZIP entry carries a second name: ${name}`);
+  }
+}
+function endRecordStart(buf, eocd, declared, cdSize, cdStart) {
+  if (eocd < 20 || buf.readUInt32LE(eocd - 20) !== 117853008)
+    return eocd;
+  const at = eocd - 76;
+  const agrees = at >= 0 && buf.readUInt32LE(at) === 101075792 && buf.readBigUInt64LE(at + 4) === 44n && buf.readUInt32LE(at + 16) === 0 && buf.readUInt32LE(at + 20) === 0 && buf.readBigUInt64LE(at + 24) === BigInt(declared) && buf.readBigUInt64LE(at + 32) === BigInt(declared) && buf.readBigUInt64LE(at + 40) === BigInt(cdSize) && buf.readBigUInt64LE(at + 48) === BigInt(cdStart) && buf.readUInt32LE(eocd - 16) === 0 && buf.readBigUInt64LE(eocd - 12) === BigInt(at) && buf.readUInt32LE(eocd - 4) === 1;
+  if (!agrees)
+    throw new Error(UNACCOUNTED);
+  return at;
+}
+function readCentralDirectory(buf, eocd, refuseSecondNames) {
   const declared = buf.readUInt16LE(eocd + 10);
+  if (buf.readUInt16LE(eocd + 4) !== 0 || buf.readUInt16LE(eocd + 6) !== 0 || buf.readUInt16LE(eocd + 8) !== declared) {
+    throw new Error("ZIP end record describes more than one disk");
+  }
   const cdSize = buf.readUInt32LE(eocd + 12);
   const cdStart = buf.readUInt32LE(eocd + 16);
   const cdEnd = cdStart + cdSize;
   if (cdEnd > eocd)
     throw new Error("ZIP central directory runs past its end record");
-  const entries = [];
+  if (cdEnd !== endRecordStart(buf, eocd, declared, cdSize, cdStart))
+    throw new Error(UNACCOUNTED);
+  const listed = [];
   let at = cdStart;
   for (let n = 0; n < declared; n++) {
     if (at + 46 > cdEnd || buf.readUInt32LE(at) !== 33639248) {
       throw new Error("ZIP central directory holds fewer entries than its end record declares");
     }
     const nameLen = buf.readUInt16LE(at + 28);
+    const extraLen = buf.readUInt16LE(at + 30);
     const nameBytes = buf.subarray(at + 46, at + 46 + nameLen);
-    entries.push(readLocalEntry(buf, cdStart, nameBytes, {
+    if (refuseSecondNames)
+      assertNoSecondName(buf.subarray(at + 46 + nameLen, at + 46 + nameLen + extraLen), nameBytes.toString("utf8"));
+    listed.push({
+      nameBytes,
       method: buf.readUInt16LE(at + 10),
       crc: buf.readUInt32LE(at + 16),
       compSize: buf.readUInt32LE(at + 20),
       size: buf.readUInt32LE(at + 24),
       localOffset: buf.readUInt32LE(at + 42)
-    }));
-    at += 46 + nameLen + buf.readUInt16LE(at + 30) + buf.readUInt16LE(at + 32);
+    });
+    at += 46 + nameLen + extraLen + buf.readUInt16LE(at + 32);
   }
   if (at !== cdEnd)
     throw new Error("ZIP central directory size does not match its entries");
+  const read = /* @__PURE__ */ new Map();
   let expected = 0;
-  for (const entry of [...entries].sort((a, b) => a.localOffset - b.localOffset)) {
-    if (entry.localOffset !== expected)
+  for (const central of [...listed].sort((a, b) => a.localOffset - b.localOffset)) {
+    if (central.localOffset !== expected)
       throw new Error(UNACCOUNTED);
+    const entry = readLocalEntry(buf, cdStart, central, refuseSecondNames);
+    read.set(central, entry);
     expected = entry.end;
   }
   if (expected !== cdStart)
     throw new Error(UNACCOUNTED);
-  return entries;
+  return listed.map((central) => read.get(central));
 }
-function readLocalEntry(buf, cdStart, nameBytes, central) {
-  const name = nameBytes.toString("utf8");
+function readLocalEntry(buf, cdStart, central, refuseSecondNames) {
+  const name = central.nameBytes.toString("utf8");
   const at = central.localOffset;
   if (at + 30 > cdStart || buf.readUInt32LE(at) !== 67324752) {
     throw new Error(`ZIP central directory entry points at no local header: ${name}`);
@@ -134,14 +166,17 @@ function readLocalEntry(buf, cdStart, nameBytes, central) {
   const localCrc = buf.readUInt32LE(at + 14);
   const localNameLen = buf.readUInt16LE(at + 26);
   const localExtraLen = buf.readUInt16LE(at + 28);
-  if (!buf.subarray(at + 30, at + 30 + localNameLen).equals(nameBytes)) {
+  if (!buf.subarray(at + 30, at + 30 + localNameLen).equals(central.nameBytes)) {
     throw new Error(`ZIP local header name does not match the central directory: ${name}`);
   }
   const dataStart = at + 30 + localNameLen + localExtraLen;
   const dataEnd = dataStart + central.compSize;
   if (dataEnd > cdStart)
     throw new Error(UNACCOUNTED);
-  const zip64 = zip64Field(buf.subarray(at + 30 + localNameLen, dataStart));
+  const localExtra = buf.subarray(at + 30 + localNameLen, dataStart);
+  if (refuseSecondNames)
+    assertNoSecondName(localExtra, name);
+  const zip64 = zip64Field(localExtra);
   let where = "local header";
   let recorded = [localCrc, buf.readUInt32LE(at + 18), buf.readUInt32LE(at + 22)];
   if (zip64 && zip64.length >= 16 && (recorded[1] === 4294967295 || recorded[2] === 4294967295)) {
@@ -167,8 +202,8 @@ function readLocalEntry(buf, cdStart, nameBytes, central) {
     method: central.method,
     crc: central.crc,
     compSize: central.compSize,
+    size: central.size,
     localCrc,
-    localOffset: at,
     dataStart,
     end
   };
@@ -19985,53 +20020,66 @@ var attrsSchema = external_exports.record(external_exports.string(), attrValueSc
     }
   }
 });
-var templateNodeSchema = external_exports.lazy(() => external_exports.discriminatedUnion("kind", [
-  external_exports.object({
-    kind: external_exports.literal("el"),
-    tag: external_exports.enum(TEMPLATE_TAGS),
-    attrs: attrsSchema.optional(),
-    children: external_exports.array(templateNodeSchema).max(200).optional()
-  }),
-  external_exports.object({
-    kind: external_exports.literal("text"),
-    value: textNodeSchema
-  }),
-  external_exports.object({
-    kind: external_exports.literal("repeat"),
-    over: bindPathSchema,
-    as: external_exports.string().min(1).max(40).regex(/^[a-zA-Z_][a-zA-Z0-9_]*$/),
-    template: templateNodeSchema
-  }),
-  external_exports.object({
-    kind: external_exports.literal("when"),
-    path: bindPathSchema,
-    template: templateNodeSchema,
-    otherwise: templateNodeSchema.optional()
-  })
-]));
+function nodeUnion(child) {
+  return external_exports.discriminatedUnion("kind", [
+    external_exports.object({
+      kind: external_exports.literal("el"),
+      tag: external_exports.enum(TEMPLATE_TAGS),
+      attrs: attrsSchema.optional(),
+      children: external_exports.array(child).max(200).optional()
+    }),
+    external_exports.object({
+      kind: external_exports.literal("text"),
+      value: textNodeSchema
+    }),
+    external_exports.object({
+      kind: external_exports.literal("repeat"),
+      over: bindPathSchema,
+      as: external_exports.string().min(1).max(40).regex(/^[a-zA-Z_][a-zA-Z0-9_]*$/),
+      template: child
+    }),
+    external_exports.object({
+      kind: external_exports.literal("when"),
+      path: bindPathSchema,
+      template: child,
+      otherwise: child.optional()
+    })
+  ]);
+}
+var templateNodeSchema = external_exports.lazy(() => nodeUnion(templateNodeSchema));
+var nodeAloneSchema = nodeUnion(external_exports.unknown());
 function templateShapeIssue(input2) {
   let count = 0;
-  const stack = [[input2, 1, 0]];
+  const stack = [[input2, [], 1, 0]];
   while (stack.length > 0) {
-    const [node2, depth, repeats] = stack.pop();
-    if (!node2 || typeof node2 !== "object")
-      continue;
+    const [node2, path, depth, repeats] = stack.pop();
     count += 1;
     if (count > TEMPLATE_MAX_NODES)
-      return `template has more than ${TEMPLATE_MAX_NODES} nodes`;
+      return { message: `template has more than ${TEMPLATE_MAX_NODES} nodes`, path: [] };
     if (depth > TEMPLATE_MAX_DEPTH)
-      return `template is nested more than ${TEMPLATE_MAX_DEPTH} levels deep`;
-    const n = node2;
-    if (n.kind === "el" && Array.isArray(n.children)) {
-      for (const child of n.children)
-        stack.push([child, depth + 1, repeats]);
+      return { message: `template is nested more than ${TEMPLATE_MAX_DEPTH} levels deep`, path: [] };
+    const attrs = node2?.attrs;
+    if (attrs && typeof attrs === "object" && Object.keys(attrs).length > TEMPLATE_MAX_ATTRS) {
+      return { message: `element has more than ${TEMPLATE_MAX_ATTRS} attributes`, path: [...path, "attrs"] };
+    }
+    const alone = nodeAloneSchema.safeParse(node2);
+    if (!alone.success) {
+      const issue2 = alone.error.issues[0];
+      return { message: issue2.message, path: [...path, ...issue2.path] };
+    }
+    const n = alone.data;
+    if (n.kind === "el") {
+      const children = n.children ?? [];
+      for (let i = children.length - 1; i >= 0; i--)
+        stack.push([children[i], [...path, "children", i], depth + 1, repeats]);
     } else if (n.kind === "repeat") {
       if (repeats + 1 > TEMPLATE_MAX_REPEAT_DEPTH)
-        return `template nests more than ${TEMPLATE_MAX_REPEAT_DEPTH} repeats`;
-      stack.push([n.template, depth + 1, repeats + 1]);
+        return { message: `template nests more than ${TEMPLATE_MAX_REPEAT_DEPTH} repeats`, path: [] };
+      stack.push([n.template, [...path, "template"], depth + 1, repeats + 1]);
     } else if (n.kind === "when") {
-      stack.push([n.template, depth + 1, repeats]);
-      stack.push([n.otherwise, depth + 1, repeats]);
+      if (n.otherwise !== void 0)
+        stack.push([n.otherwise, [...path, "otherwise"], depth + 1, repeats]);
+      stack.push([n.template, [...path, "template"], depth + 1, repeats]);
     }
   }
   return null;
@@ -20039,28 +20087,56 @@ function templateShapeIssue(input2) {
 var templateSchema = external_exports.unknown().superRefine((input2, ctx) => {
   const issue2 = templateShapeIssue(input2);
   if (issue2)
-    ctx.addIssue({ code: external_exports.ZodIssueCode.custom, message: issue2, fatal: true });
+    ctx.addIssue({ code: external_exports.ZodIssueCode.custom, ...issue2, fatal: true });
 }).pipe(templateNodeSchema);
 
 // ../plugin-sdk/dist/manifest.js
 var MAX_SETTINGS_DEPTH = 4;
 var MAX_SETTINGS_FIELDS = 40;
+var MAX_SETTINGS_TOTAL = 500;
+var MAX_EXTENSIONS = 20;
+var settingsFieldBase = {
+  type: external_exports.enum(["string", "number", "boolean", "array", "object", "image"]),
+  required: external_exports.boolean().optional(),
+  description: external_exports.string().max(500).optional(),
+  items: external_exports.enum(["string", "number", "boolean", "object", "image"]).optional()
+};
 function settingsFieldAtDepth(depth) {
-  const base = {
-    type: external_exports.enum(["string", "number", "boolean", "array", "object", "image"]),
-    required: external_exports.boolean().optional(),
-    description: external_exports.string().max(500).optional(),
-    items: external_exports.enum(["string", "number", "boolean", "object", "image"]).optional()
-  };
   if (depth >= MAX_SETTINGS_DEPTH) {
-    return external_exports.object(base);
+    return external_exports.object(settingsFieldBase);
   }
   return external_exports.object({
-    ...base,
+    ...settingsFieldBase,
     fields: external_exports.record(external_exports.string(), settingsFieldAtDepth(depth + 1)).refine((r) => Object.keys(r).length <= MAX_SETTINGS_FIELDS, `at most ${MAX_SETTINGS_FIELDS} nested settings fields`).optional()
   });
 }
 var settingsFieldSchema = settingsFieldAtDepth(0);
+var settingsFieldAloneSchema = external_exports.object({ ...settingsFieldBase, fields: external_exports.unknown().optional() });
+function settingsShapeIssue(input2, budget) {
+  const stack = [[input2, [], 0]];
+  while (stack.length > 0) {
+    const [fields, path, depth] = stack.pop();
+    if (!fields || typeof fields !== "object" || Array.isArray(fields))
+      return { message: "settings fields must be an object", path };
+    const entries = Object.entries(fields);
+    if (entries.length > MAX_SETTINGS_FIELDS) {
+      return { message: `at most ${MAX_SETTINGS_FIELDS} ${depth > 0 ? "nested " : ""}settings fields`, path };
+    }
+    budget.left -= entries.length;
+    if (budget.left < 0)
+      return { message: `a plugin can declare at most ${MAX_SETTINGS_TOTAL} settings in total`, path };
+    for (const [key, field] of entries) {
+      const alone = settingsFieldAloneSchema.safeParse(field);
+      if (!alone.success) {
+        const issue2 = alone.error.issues[0];
+        return { message: issue2.message, path: [...path, key, ...issue2.path] };
+      }
+      if (depth < MAX_SETTINGS_DEPTH && alone.data.fields !== void 0)
+        stack.push([alone.data.fields, [...path, key, "fields"], depth + 1]);
+    }
+  }
+  return null;
+}
 var PLUGIN_TYPE_PATTERN = /^plugin\.[a-z][a-z0-9-]*(\.[a-z][a-z0-9-]*)+$/;
 var PLUGIN_ID_PATTERN = /^[a-z][a-z0-9-]*(\.[a-z][a-z0-9-]*)+$/;
 var extensionPointSchema = external_exports.object({
@@ -20110,8 +20186,8 @@ var pluginManifestSchema = external_exports.object({
    */
   allowedHosts: external_exports.array(external_exports.string().regex(/^(https|wss):\/\/[a-z0-9.-]+(:\d+)?$/i, "must be a bare https:// or wss:// origin")).max(16).default([]),
   maxBundleBytes: external_exports.number().int().positive().max(DEFAULT_MAX_BUNDLE_BYTES).default(DEFAULT_MAX_BUNDLE_BYTES),
-  modules: external_exports.array(extensionPointSchema).max(20).default([]),
-  widgets: external_exports.array(extensionPointSchema).max(20).default([]),
+  modules: external_exports.array(extensionPointSchema).max(MAX_EXTENSIONS).default([]),
+  widgets: external_exports.array(extensionPointSchema).max(MAX_EXTENSIONS).default([]),
   /** P-marketplace-2 M1 — marketplace listing metadata + in-zip media. Optional/defaulted. */
   listing: pluginListingSchema
 });
@@ -20119,7 +20195,26 @@ function extensionTypeBelongsToPlugin(type, pluginId) {
   const own2 = `plugin.${pluginId}`;
   return type === own2 || type.startsWith(`${own2}.`);
 }
-var namespacedManifestSchema = pluginManifestSchema.superRefine((manifest, ctx) => {
+function manifestSettingsIssue(input2) {
+  const budget = { left: MAX_SETTINGS_TOTAL };
+  for (const kind of ["modules", "widgets"]) {
+    const extensions = input2?.[kind];
+    if (!Array.isArray(extensions))
+      continue;
+    for (const [index, extension] of extensions.slice(0, MAX_EXTENSIONS).entries()) {
+      const settings = extension?.settings;
+      const issue2 = settings === void 0 ? null : settingsShapeIssue(settings, budget);
+      if (issue2)
+        return { message: issue2.message, path: [kind, index, "settings", ...issue2.path] };
+    }
+  }
+  return null;
+}
+var namespacedManifestSchema = external_exports.unknown().superRefine((input2, ctx) => {
+  const issue2 = manifestSettingsIssue(input2);
+  if (issue2)
+    ctx.addIssue({ code: external_exports.ZodIssueCode.custom, ...issue2, fatal: true });
+}).pipe(pluginManifestSchema.superRefine((manifest, ctx) => {
   for (const kind of ["modules", "widgets"]) {
     manifest[kind].forEach((extension, index) => {
       if (extensionTypeBelongsToPlugin(extension.type, manifest.id))
@@ -20131,10 +20226,7 @@ var namespacedManifestSchema = pluginManifestSchema.superRefine((manifest, ctx) 
       });
     });
   }
-});
-function parseManifest(input2) {
-  return namespacedManifestSchema.parse(input2);
-}
+}));
 var SETTINGS_KEY = /^[a-zA-Z_][a-zA-Z0-9_]{0,39}$/;
 function manifestHasInvalidSettingsKey(manifest) {
   const stack = [...manifest.modules, ...manifest.widgets].map((ext) => ext.settings);
@@ -20146,6 +20238,9 @@ function manifestHasInvalidSettingsKey(manifest) {
     }
   }
   return false;
+}
+function safeParseManifest(input2) {
+  return namespacedManifestSchema.safeParse(input2);
 }
 
 // ../plugin-host/dist/sign.js
@@ -20161,7 +20256,8 @@ var PLUGIN_ZIP_LIMITS = {
   maxTotalBytes: 8 * 1024 * 1024,
   // 8 MB inflated aggregate
   maxEntries: 256,
-  refuseUnread: true
+  refuseUnread: true,
+  refuseSecondNames: true
 };
 function normalizeZipPath(name) {
   const n = name.replace(/\\/g, "/").replace(/^\/+/, "");
@@ -20172,6 +20268,17 @@ function normalizeZipPath(name) {
   if (/^[a-zA-Z]:/.test(n))
     return null;
   return n;
+}
+var REFUSAL_ISSUES = 5;
+var REFUSAL_ISSUE_CHARS = 300;
+function manifestRefusal(issues) {
+  const shown = issues.slice(0, REFUSAL_ISSUES).map(({ path, message }) => {
+    const text = path.length > 0 ? `${path.map(String).join(".")}: ${message}` : message;
+    return text.length > REFUSAL_ISSUE_CHARS ? `${text.slice(0, REFUSAL_ISSUE_CHARS)}\u2026` : text;
+  });
+  if (issues.length > shown.length)
+    shown.push(`${issues.length - shown.length} more`);
+  return Object.assign(new Error(`manifest.json isn't valid. ${shown.join("; ")}`), { issues });
 }
 function parsePluginBundle(zipBuf, maxBytes = DEFAULT_MAX_BUNDLE_BYTES) {
   if (zipBuf.byteLength > maxBytes) {
@@ -20200,7 +20307,10 @@ function parsePluginBundle(zipBuf, maxBytes = DEFAULT_MAX_BUNDLE_BYTES) {
   } catch {
     throw new Error("manifest.json is not valid JSON");
   }
-  const manifest = parseManifest(manifestJson);
+  const checked = safeParseManifest(manifestJson);
+  if (!checked.success)
+    throw manifestRefusal(checked.error.issues);
+  const manifest = checked.data;
   if (zipBuf.byteLength > manifest.maxBundleBytes) {
     throw new Error(`Bundle exceeds manifest maxBundleBytes (${manifest.maxBundleBytes})`);
   }

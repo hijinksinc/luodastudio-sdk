@@ -1,3 +1,10 @@
+export interface AppStoreLookupBody {
+  /** at most 500 characters */
+  appStoreUrl?: string | null;
+  /** at most 500 characters */
+  googlePlayUrl?: string | null;
+}
+
 export interface AppsInstallBody {
   timeZone?: string | null;
   complianceAccepted?: boolean | null;
@@ -452,6 +459,8 @@ export interface CommerceCreateProductBody {
   sku?: string | null;
   /** at most 190 characters */
   barcode?: string | null;
+  /** at most 70 characters */
+  brand?: string | null;
   /** maximum 10000000; minimum 0 */
   weightGrams?: number | null;
   dimsMm?: object | null;
@@ -528,6 +537,8 @@ export interface CommerceImportProductsBody {
 
 export interface CommerceModerateReviewBody {
   status: "approved" | "removed";
+  /** each item: at most 64 characters; at most 12 items */
+  photoIds?: string[] | null;
 }
 
 export type CommerceReceiveReturnBody = Record<string, unknown>;
@@ -717,6 +728,8 @@ export interface CommerceUpdateProductBody {
   sku?: string | null;
   /** at most 190 characters */
   barcode?: string | null;
+  /** at most 70 characters */
+  brand?: string | null;
   /** maximum 10000000; minimum 0 */
   weightGrams?: number | null;
   dimsMm?: object | null;
@@ -929,6 +942,12 @@ export interface DomainsAddRecordBody {
   content: string;
   ttl?: number | null;
   priority?: number | null;
+  password?: string | null;
+  totpCode?: string | null;
+  federated?: object | null;
+}
+
+export interface DomainsRemoveRecordBody {
   password?: string | null;
   totpCode?: string | null;
   federated?: object | null;

@@ -1,5 +1,5 @@
 {
-  "apiVersion": "24ad13d9c578",
+  "apiVersion": "d79f505ca856",
   "routes": [
     {
       "key": "AccountController_getNotificationPreferences",
@@ -62,6 +62,13 @@
       "method": "GET",
       "path": "/sites/{siteId}/analytics/realtime",
       "sdk": "analytics.getRealtimeAnalytics",
+      "response": "api-client"
+    },
+    {
+      "key": "AppStoreController_lookup",
+      "method": "POST",
+      "path": "/sites/{siteId}/app-store/lookup",
+      "sdk": "appStore.lookup",
       "response": "api-client"
     },
     {

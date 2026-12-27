@@ -245,6 +245,7 @@ export function checkThemeZip(zip: Buffer): CheckResult {
       maxTotalBytes: THEME_MAX_UNPACKED_BYTES,
       maxEntries: THEME_MAX_ENTRIES,
       refuseUnread: true,
+      refuseSecondNames: true,
     });
   } catch (e) {
     return { ok: false, findings: [{ severity: "error", code: "theme.invalid", message: `Couldn't read the theme package: ${(e as Error).message}` }] };

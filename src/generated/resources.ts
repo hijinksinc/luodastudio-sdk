@@ -3,6 +3,7 @@ import type {
   Redirect,
 } from "../types.js";
 import type {
+  AppStoreLookupBody,
   AppsInstallBody,
   AutomationCreateBody,
   AutomationEnrollBody,
@@ -66,6 +67,7 @@ import type {
   CoursesUpdateSettingsBody,
   DomainsAddBody,
   DomainsAddRecordBody,
+  DomainsRemoveRecordBody,
   DomainsUpdateRecordBody,
   DonationsCreateCampaignBody,
   DonationsUpdateCampaignBody,
@@ -393,6 +395,7 @@ export function resources(t: Transport) {
      * Downloads daily views and visitors per page as CSV. Add ?path= for one page. This needs the Pro plan, and other plans get 403 TIER_REQUIRED.
      *
      * Token scope: read.
+     * Rate limit: 10 requests per 10 minutes per user.
      *
      * `GET /sites/{siteId}/analytics/export.csv`
      * @see https://developer.luodastudio.com/api/reference#AnalyticsController_exportCsv
@@ -405,6 +408,7 @@ export function resources(t: Transport) {
      * Returns how many visits reached each store step (visit, product view, add to cart, checkout started, paid), each counted once per visit, with the rate from the step before and from all visits. Use ?from= and ?to= as YYYY-MM-DD and ?source= to keep one traffic source, such as Google or direct; sources lists the ones seen. paidUnlinked counts paid orders that couldn't be matched to a visit. The range is limited to your plan's history.
      *
      * Token scope: read.
+     * Rate limit: 300 requests per hour per user.
      *
      * `GET /sites/{siteId}/analytics/funnel`
      * @see https://developer.luodastudio.com/api/reference#AnalyticsController_funnel
@@ -417,6 +421,7 @@ export function resources(t: Transport) {
      * Returns goal counts and A/B test results (exposures, conversions and conversion rate per variant) for a date range set with ?from= and ?to=.
      *
      * Token scope: read.
+     * Rate limit: 300 requests per hour per user.
      *
      * `GET /sites/{siteId}/analytics/growth`
      * @see https://developer.luodastudio.com/api/reference#AnalyticsController_growth
@@ -429,6 +434,7 @@ export function resources(t: Transport) {
      * Returns visitor numbers for a site. Use ?from= and ?to= as YYYY-MM-DD, and ?path= for one page. The range is limited to your plan's history: 7 days on Starter and 90 days on Basic. The response's range says what was used.
      *
      * Token scope: read.
+     * Rate limit: 300 requests per hour per user.
      *
      * `GET /sites/{siteId}/analytics`
      * @see https://developer.luodastudio.com/api/reference#AnalyticsController_query
@@ -447,6 +453,22 @@ export function resources(t: Transport) {
      */
     getRealtimeAnalytics: async (siteId: string, options?: RequestOptions): Promise<RealtimeAnalytics> =>
       t.send({ method: "GET", path: `/sites/${seg(siteId)}/analytics/realtime`, options }),
+  },
+  appStore: {
+    /**
+     * Look up an app from its store link
+     *
+     * Reads an app's name, a one-line description and its icon from an App Store or Google Play link, for filling in an App store card block. Send appStoreUrl, googlePlayUrl or both; the App Store is read first and Google Play is used when the App Store has no such app. The icon is copied into the site's media library in the folder App icons and counts against the site's media storage; looking up the same app again returns the copy already there. The icon is null when it couldn't be read. Answers 400 for a link that isn't a store page, 404 when the store has no such app and 503 when the store doesn't answer.
+     *
+     * Token scope: write.
+     * Who can call it: The site owner, organization admins, and collaborators with the Full access, Content or Blog only role.
+     * Rate limit: 60 requests per hour per user.
+     *
+     * `POST /sites/{siteId}/app-store/lookup`
+     * @see https://developer.luodastudio.com/api/reference#AppStoreController_lookup
+     */
+    lookup: async (siteId: string, body?: AppStoreLookupBody, options?: RequestOptions): Promise<{ source: "apple" | "google"; name: string; description: string; icon: unknown | null }> =>
+      t.send({ method: "POST", path: `/sites/${seg(siteId)}/app-store/lookup`, body, options }),
   },
   apps: {
     /**
@@ -1584,6 +1606,7 @@ export function resources(t: Transport) {
      *
      * Token scope: write.
      * Who can call it: The site owner, organization admins, and collaborators with the Full access role.
+     * Rate limit: 600 requests per 10 minutes per user.
      *
      * `POST /sites/{siteId}/coupons`
      * @see https://developer.luodastudio.com/api/reference#CommerceController_createCoupon
@@ -1727,10 +1750,11 @@ export function resources(t: Transport) {
     /**
      * Export orders for accounting
      *
-     * Downloads sales, refunds and platform fees between two dates as a CSV that QuickBooks Online or Xero can import as bank transactions. Set format to quickbooks or xero, and from and to as YYYY-MM-DD dates, at most three years apart. Each row is one transaction, with subtotal, discount, shipping, tax and gift card amounts broken out and the order's currency on every row. Dates are written DD/MM/YYYY. Text that starts with =, +, - or @ is prefixed with an apostrophe so spreadsheets don't run it. The site's activity log records each export. A token can download it only if it was created with Include customer and visitor data in exports (the export_personal scope); any other token gets a 403 with the code EXPORT_PERSONAL_REQUIRED.
+     * Downloads sales, refunds and platform fees between two dates as a CSV that QuickBooks Online or Xero can import as bank transactions. Set format to quickbooks or xero, and from and to as YYYY-MM-DD dates, at most three years apart. Each row is one transaction, with subtotal, discount, shipping, tax and gift card amounts broken out and the order's currency on every row. A range with more than 50,000 sales, refunds or invoice payments is refused with a 400 and the code ACCOUNTING_RANGE_TOO_LARGE. Dates are written DD/MM/YYYY. Text that starts with =, +, - or @ is prefixed with an apostrophe so spreadsheets don't run it. The site's activity log records each export. A token can download it only if it was created with Include customer and visitor data in exports (the export_personal scope); any other token gets a 403 with the code EXPORT_PERSONAL_REQUIRED.
      *
      * Token scope: read.
      * Who can call it: The site owner, organization admins, and collaborators with the Full access role.
+     * Rate limit: 10 requests per 10 minutes per user.
      *
      * `GET /sites/{siteId}/orders/accounting.csv`
      * @see https://developer.luodastudio.com/api/reference#CommerceController_exportAccounting
@@ -1922,6 +1946,7 @@ export function resources(t: Transport) {
      *
      * Token scope: read.
      * Who can call it: The site owner, organization admins, and collaborators with the Full access role.
+     * Rate limit: 120 requests per minute per user.
      *
      * `GET /sites/{siteId}/customers`
      * @see https://developer.luodastudio.com/api/reference#CommerceController_listCustomers
@@ -2102,7 +2127,7 @@ export function resources(t: Transport) {
     /**
      * Moderate a product review
      *
-     * Approves or removes a product review.
+     * Approves or removes a product review. To approve a review with photos, send the ids of the photos you checked in photoIds. If the review holds a photo you didn't list, the answer is a 409 with the code REVIEW_PHOTOS_CHANGED: list the reviews again, check the photos and retry.
      *
      * Token scope: write.
      * Who can call it: The site owner, organization admins, and collaborators with the Full access role.
@@ -2154,7 +2179,7 @@ export function resources(t: Transport) {
     /**
      * Receive a return
      *
-     * Marks returned goods as received and can restock them. A token has to send refund: false. Refunding the buyer needs a signed-in session, so a token that leaves refund out or sets it to true gets 403 PAT_FORBIDDEN. Send asStoreCredit: true to refund the returned value as store credit.
+     * Marks returned goods as received and can restock them. A token has to send refund: false. Refunding the buyer needs a signed-in session, so a token that leaves refund out or sets it to true gets 403 PAT_FORBIDDEN. Receiving a returned gift card needs one too, because it revokes the card. Send asStoreCredit: true to refund the returned value as store credit.
      *
      * Token scope: write.
      * Who can call it: Only the site owner.
@@ -2266,6 +2291,7 @@ export function resources(t: Transport) {
      *
      * Token scope: read.
      * Who can call it: The site owner, organization admins, and collaborators with the Full access role.
+     * Rate limit: 120 requests per minute per user.
      *
      * `GET /sites/{siteId}/store/summary`
      * @see https://developer.luodastudio.com/api/reference#CommerceController_storeSummary
@@ -2332,6 +2358,7 @@ export function resources(t: Transport) {
      *
      * Token scope: write.
      * Who can call it: The site owner, organization admins, and collaborators with the Full access role.
+     * Rate limit: 600 requests per 10 minutes per user.
      *
      * `PUT /sites/{siteId}/coupons/{couponId}`
      * @see https://developer.luodastudio.com/api/reference#CommerceController_updateCoupon
@@ -2759,6 +2786,7 @@ export function resources(t: Transport) {
      *
      * Token scope: read.
      * Who can call it: The site owner, organization admins, and collaborators with the Full access role.
+     * Rate limit: 60 requests per minute per user.
      *
      * `GET /sites/{siteId}/courses/{courseId}`
      * @see https://developer.luodastudio.com/api/reference#CoursesController_get
@@ -2790,7 +2818,7 @@ export function resources(t: Transport) {
      * `POST /sites/{siteId}/courses/{courseId}/students`
      * @see https://developer.luodastudio.com/api/reference#CoursesController_grant
      */
-    grantAccess: async (siteId: string, courseId: string, body: CoursesGrantBody, options?: RequestOptions): Promise<{ students: CourseStudent[] }> =>
+    grantAccess: async (siteId: string, courseId: string, body: CoursesGrantBody, options?: RequestOptions): Promise<{ students: CourseStudent[]; enrolmentEmailed?: false }> =>
       t.send({ method: "POST", path: `/sites/${seg(siteId)}/courses/${seg(courseId)}/students`, body, options }),
     /**
      * List courses
@@ -3128,8 +3156,8 @@ export function resources(t: Transport) {
      * `DELETE /sites/{siteId}/domains/{id}/records/{recordId}`
      * @see https://developer.luodastudio.com/api/reference#DomainsController_removeRecord
      */
-    removeDnsRecord: async (siteId: string, id: string, recordId: string, options?: RequestOptions): Promise<{ ok: boolean }> =>
-      t.send({ method: "DELETE", path: `/sites/${seg(siteId)}/domains/${seg(id)}/records/${seg(recordId)}`, options }),
+    removeDnsRecord: async (siteId: string, id: string, recordId: string, body?: DomainsRemoveRecordBody, options?: RequestOptions): Promise<{ ok: boolean }> =>
+      t.send({ method: "DELETE", path: `/sites/${seg(siteId)}/domains/${seg(id)}/records/${seg(recordId)}`, body, options }),
     /**
      * Search domain names
      *
@@ -3687,6 +3715,7 @@ export function resources(t: Transport) {
      *
      * Token scope: read.
      * Who can call it: The site owner, organization admins, and collaborators with the Full access or Content role.
+     * Rate limit: 120 requests per minute per user.
      *
      * `GET /sites/{siteId}/global-blocks`
      * @see https://developer.luodastudio.com/api/reference#GlobalBlocksController_list
@@ -4092,7 +4121,7 @@ export function resources(t: Transport) {
     /**
      * Email an invoice again
      *
-     * Emails the customer the link to a sent invoice again. Returns emailed false when the address is suppressed.
+     * Emails the customer the link to a sent invoice again. Returns emailed false when the address is suppressed. A second resend within 5 minutes returns 429 with code INVOICE_EMAIL_RECENTLY_SENT.
      *
      * Token scope: write.
      * Who can call it: The site owner, organization admins, and collaborators with the Full access role.
@@ -4106,7 +4135,7 @@ export function resources(t: Transport) {
     /**
      * Email a quote again
      *
-     * Emails the customer the link to a sent quote that hasn't been answered.
+     * Emails the customer the link to a sent quote that hasn't been answered. A second resend within 5 minutes returns 429 with code INVOICE_EMAIL_RECENTLY_SENT.
      *
      * Token scope: write.
      * Who can call it: The site owner, organization admins, and collaborators with the Full access role.
@@ -4537,10 +4566,11 @@ export function resources(t: Transport) {
     /**
      * List media
      *
-     * Lists the files in the site's media library, newest first. Filter with ?folder=, ?tag= or ?q=. Send ?limit= (1 to 100, default 20) and ?offset= to get one page back with total, limit, offset and the library's folders; a paged request can also take ?usage=unused or ?usage=used.
+     * Lists the files in the site's media library, newest first. Filter with ?folder=, ?tag= or ?q=. Send ?limit= (1 to 100, default 20) and ?offset= to get one page back with total, limit, offset and the library's folders; a paged request can also take ?usage=unused or ?usage=used. The rate limit counts only requests that send ?usage=.
      *
      * Token scope: read.
      * Who can call it: The site owner, organization admins, and collaborators with the Full access, Content or Blog only role.
+     * Rate limit: 60 requests per minute per user.
      *
      * `GET /sites/{siteId}/media`
      * @see https://developer.luodastudio.com/api/reference#MediaController_list
@@ -4646,6 +4676,7 @@ export function resources(t: Transport) {
      *
      * Token scope: read.
      * Who can call it: The site owner, organization admins, and collaborators with the Full access, Content or Blog only role.
+     * Rate limit: 60 requests per minute per user.
      *
      * `GET /sites/{siteId}/media/usage`
      * @see https://developer.luodastudio.com/api/reference#MediaController_usage
@@ -4801,6 +4832,7 @@ export function resources(t: Transport) {
      *
      * Token scope: read.
      * Who can call it: The site owner, organization admins, and collaborators with the Full access role.
+     * Rate limit: 600 requests per hour per user.
      *
      * `GET /sites/{siteId}/newsletter/audience-count`
      * @see https://developer.luodastudio.com/api/reference#NewsletterController_audienceCount
@@ -5924,6 +5956,7 @@ export function resources(t: Transport) {
      *
      * Token scope: read.
      * Who can call it: Only the site owner.
+     * Rate limit: 120 requests per minute per user.
      *
      * `GET /sites/{siteId}/preview/{slug}`
      * @see https://developer.luodastudio.com/api/reference#SitesController_preview
@@ -6096,6 +6129,7 @@ export function resources(t: Transport) {
      * Returns plan usage for a site: media storage, page views in the last 30 days, sites against the plan limit, and newsletter emails this month.
      *
      * Token scope: read.
+     * Rate limit: 300 requests per hour per user.
      *
      * `GET /sites/{siteId}/usage`
      * @see https://developer.luodastudio.com/api/reference#SitesController_usage
@@ -6160,7 +6194,7 @@ export function resources(t: Transport) {
      * Adds a message to one of your tickets.
      *
      * Token scope: write.
-     * Rate limit: 60 requests per hour per IP address.
+     * Rate limit: 60 requests per hour per user.
      *
      * `POST /support/tickets/{id}/messages`
      * @see https://developer.luodastudio.com/api/reference#SupportController_addMessage
@@ -6185,7 +6219,7 @@ export function resources(t: Transport) {
      * Opens a ticket with the luodastudio team, with an optional site and attachment.
      *
      * Token scope: write.
-     * Rate limit: 20 requests per hour per IP address.
+     * Rate limit: 20 requests per hour per user.
      *
      * `POST /support/tickets`
      * @see https://developer.luodastudio.com/api/reference#SupportController_createTicket
@@ -6198,6 +6232,7 @@ export function resources(t: Transport) {
      * Returns one of your tickets with its messages.
      *
      * Token scope: read.
+     * Rate limit: 300 requests per hour per user.
      *
      * `GET /support/tickets/{id}`
      * @see https://developer.luodastudio.com/api/reference#SupportController_getTicket
@@ -6210,6 +6245,7 @@ export function resources(t: Transport) {
      * Lists your support tickets.
      *
      * Token scope: read.
+     * Rate limit: 300 requests per hour per user.
      *
      * `GET /support/tickets`
      * @see https://developer.luodastudio.com/api/reference#SupportController_listTickets
@@ -6235,6 +6271,7 @@ export function resources(t: Transport) {
      * Downloads a file attached to one of your tickets.
      *
      * Token scope: read.
+     * Rate limit: 300 requests per hour per user.
      *
      * `GET /support/files/{fileId}/{filename}`
      * @see https://developer.luodastudio.com/api/reference#SupportController_ticketFile
@@ -6247,7 +6284,7 @@ export function resources(t: Transport) {
      * Uploads an image, in a multipart field named file, and returns its url to send as attachmentUrl on a ticket.
      *
      * Token scope: write.
-     * Rate limit: 40 requests per hour per IP address.
+     * Rate limit: 40 requests per hour per user.
      *
      * `POST /support/screenshots`
      * @see https://developer.luodastudio.com/api/reference#SupportController_uploadScreenshot

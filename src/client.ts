@@ -8,6 +8,10 @@ export class Luoda {
     if (!options || typeof options.token !== "string" || options.token.trim() === "") {
       throw new TypeError("A luodastudio API token is required.");
     }
-    Object.assign(this, resources(createTransport(options)));
+    const token = options.token.trim();
+    if (/[^\x21-\x7e]/.test(token)) {
+      throw new TypeError("The luodastudio API token has a space, a line break or another character a token can't have.");
+    }
+    Object.assign(this, resources(createTransport({ ...options, token })));
   }
 }

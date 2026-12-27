@@ -6,6 +6,7 @@ interface ZipReadLimits {
     maxEntries?: number;
     entryLimits?: Readonly<Record<string, number>>;
     refuseUnread?: boolean;
+    refuseSecondNames?: boolean;
 }
 declare function readZipEntriesSync(buf: Buffer, limits?: ZipReadLimits): Map<string, Buffer>;
 
